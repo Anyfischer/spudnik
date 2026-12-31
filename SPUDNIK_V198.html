@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>SPUDNIK V197 // COMMAND DECK RESTORE &amp; PILOT ARSENAL</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>SPUDNIK V198 // COMMAND DECK RESTORE &amp; PILOT ARSENAL</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#03040a;color:#e9ecff;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;touch-action:none;-webkit-user-select:none;user-select:none}body{display:grid;place-items:center}canvas{width:min(1280px,100vw,168.4vh);height:auto;aspect-ratio:1280/760;image-rendering:auto;display:block;background:#050711;border:1px solid #4d567c;border-radius:10px;box-shadow:0 0 0 1px #ffffff08,0 0 30px #8b2cff35,0 0 90px #ff1f3d22,0 20px 70px #000;cursor:crosshair;touch-action:none}#tip{position:fixed;left:10px;bottom:8px;background:#050711dd;border:1px solid #39ff1455;border-radius:8px;padding:7px 10px;font-size:12px;color:#aeb8d3}
 #joyBase{position:fixed;left:34px;bottom:34px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,#0d1226aa,#05060fcc);border:2px solid #39ff1455;display:none;touch-action:none;z-index:20}
@@ -7096,7 +7096,7 @@ G.push({id:'drone',name:'DRONE DEFENCE',icon:'🛡',col:'#4dff9c',how:['Protect 
    h.V80Wrap(s[2],cx2+8,cy2+44,66,7.5,'#b9c4e4',10,3)});
   /* ---------- status bar ---------- */
   x.fillStyle='rgba(6,8,22,.9)';x.fillRect(0,704,W,56);x.strokeStyle='#2b3566';x.lineWidth=1;x.beginPath();x.moveTo(0,704);x.lineTo(W,704);x.stroke();
-  drawText('SPUDNIK PROTOCOL  V197',36,738,9,'#8fa0c8','left');drawText('STATUS: ONLINE',250,738,9,'#7dffb0','left');
+  drawText('SPUDNIK PROTOCOL  V198',36,738,9,'#8fa0c8','left');drawText('STATUS: ONLINE',250,738,9,'#7dffb0','left');
   drawText('WEAPONS  '+(typeof WEAPONS!=='undefined'?WEAPONS.length:0),500,738,9,'#c8d4ee','left');drawText('PILOTS  '+SKINS.length,640,738,9,'#c8d4ee','left');drawText('BOSSES  100  +  2 ETERNAL',770,738,9,'#ffd35a','left');drawText('1,000 WAVES',1000,738,9,'#c8d4ee','left');
  };
 
@@ -7806,7 +7806,7 @@ drawWeaponIcon=function(model,accent,scale,rarity,ax,ay,angle,wid){
   for(let k=0;k<=n*2;k++){const a=a0+k*Math.PI/n,q=r*(k%2?(i%3===0?1.15:1.35):1.5);k?x.lineTo(cx+Math.cos(a)*q,cy+Math.sin(a)*q):x.moveTo(cx+Math.cos(a)*q,cy+Math.sin(a)*q)}x.stroke();
   for(let k=0;k<1+Math.floor(i/6);k++){const a=-a0*2+k*TAU/(1+Math.floor(i/6));x.beginPath();x.arc(cx+Math.cos(a)*r*1.15,cy+Math.sin(a)*r*1.15,Math.max(1.5,r*.11),0,TAU);x.fill()}
   x.restore()};
- const dr=draw;draw=function(){dr();if(phase==='HOME')drawText('V197',W-30,H-12,13,'#ffd34d','right','900')};
+ const dr=draw;draw=function(){dr();if(phase==='HOME')drawText('V198',W-30,H-12,13,'#ffd34d','right','900')};
 })();</script>
 <script>/* V159: ten distinct boss bodies, compact size, focused full-screen boss arena */
 (function(){const TAU=Math.PI*2,O='#05030a';
@@ -9105,7 +9105,7 @@ window.V132Home=function(h){
   h.V80Wrap(st[2],cx2+38,cy2+42,210,8,'#b9c4e4',10,2);});
  /* status bar */
  x.fillStyle='rgba(6,8,22,.9)';x.fillRect(0,704,W,56);x.strokeStyle='#2b3566';x.lineWidth=1;x.beginPath();x.moveTo(0,704);x.lineTo(W,704);x.stroke();
- drawText('SPUDNIK PROTOCOL  V197',36,738,9,'#8fa0c8','left');
+ drawText('SPUDNIK PROTOCOL  V198',36,738,9,'#8fa0c8','left');
  drawText('STATUS: ONLINE',250,738,9,'#7dffb0','left');
  drawText('WEAPONS  '+(typeof WEAPONS!=='undefined'?WEAPONS.length:0),500,738,9,'#c8d4ee','left');
  drawText('PILOTS  '+SKINS.length,640,738,9,'#c8d4ee','left');
@@ -9191,7 +9191,7 @@ window.V132Home=function(h){
  drawText(String(gold||0),RX+290,426,34,'#ffd45f','left');
  /* status bar */
  x.fillStyle='rgba(6,8,22,.9)';x.fillRect(0,704,W,56);x.strokeStyle='#2b3566';x.lineWidth=1;x.beginPath();x.moveTo(0,704);x.lineTo(W,704);x.stroke();
- drawText('SPUDNIK PROTOCOL  V197',36,738,9,'#8fa0c8','left');
+ drawText('SPUDNIK PROTOCOL  V198',36,738,9,'#8fa0c8','left');
  drawText('STATUS: ONLINE',250,738,9,'#7dffb0','left');
  drawText('WEAPONS  '+(typeof WEAPONS!=='undefined'?WEAPONS.length:0),500,738,9,'#c8d4ee','left');
  drawText('PILOTS  '+SKINS.length,640,738,9,'#c8d4ee','left');
@@ -9626,6 +9626,171 @@ setInterval(()=>{try{
  }
 }catch(e){}},200);
 window.SPUDNIK_V197={version:'V197 // DJ NULLDECKS RHYTHM MINIGAME',chartNotes:DJ.notes.length};
+
+</script>
+<script>
+/* V198: Null Waters fishing minigame - timing-bar casting, 8 casts, shard rewards */
+const FISH_TABLES=[['Null Minnow',5],['Aurora Trout',8],['Chrome Carp',12],['Void Eel',18],['Blackstar Bass',25],['Eclipse Coelacanth',40],['Singularity Salmon',60]];
+const FSH={on:false,stage:'',cast:0,marker:.5,dir:1,speed:.5,zoneStart:.3,zoneWidth:.3,target:null,catches:[],score:0,pause:0,count:2.5,result:null,rewarded:false,lastText:'',lastGood:false};
+function fishRng(seed){return djRng(seed)}
+function fshStart(){
+ FSH.on=true;FSH.stage='count';FSH.cast=0;FSH.marker=.5;FSH.dir=1;FSH.speed=.5;FSH.catches=[];FSH.score=0;FSH.pause=0;FSH.count=2.5;FSH.result=null;FSH.rewarded=false;FSH.lastText='';FSH.lastGood=false;
+ phase='FISH';
+ try{ensureAudio()}catch(e){}
+ fshNextCast();
+}
+window.SPUDNIK_FISH=fshStart;
+function fshNextCast(){
+ const R=fishRng(1337+FSH.cast*77);
+ FSH.marker=.5;FSH.dir=R()<.5?1:-1;
+ FSH.speed=.5+FSH.cast*.06;
+ FSH.zoneWidth=Math.max(.08,.32-FSH.cast*.03);
+ FSH.zoneStart=.12+R()*(.76-FSH.zoneWidth);
+ FSH.target=FISH_TABLES[Math.floor(R()*FISH_TABLES.length)];
+}
+function fshReel(){
+ if(!FSH.on||FSH.stage!=='cast')return;
+ const hit=FSH.marker>=FSH.zoneStart&&FSH.marker<=FSH.zoneStart+FSH.zoneWidth;
+ FSH.lastGood=hit;
+ if(hit){
+  FSH.score+=FSH.target[1];
+  FSH.catches.push(FSH.target);
+  FSH.lastText='CAUGHT! +'+FSH.target[1]+' ◆';
+  try{tone(520,.12,'sine',.05);setTimeout(()=>tone(780,.1,'sine',.04),90)}catch(e){}
+ }else{
+  FSH.lastText='ESCAPED...';
+  try{tone(120,.15,'sawtooth',.04)}catch(e){}
+ }
+ FSH.stage='result';
+ FSH.pause=.9;
+}
+function fshFinish(){
+ FSH.stage='done';
+ let best=0;try{best=+(localStorage.getItem('spudnik_fish_best')||0)}catch(e){}
+ const newBest=FSH.score>best;
+ if(newBest)try{localStorage.setItem('spudnik_fish_best',String(FSH.score))}catch(e){}
+ let first=false;
+ try{if(!localStorage.getItem('spudnik_fish_cleared')){localStorage.setItem('spudnik_fish_cleared','1');first=true}}catch(e){}
+ const gain=FSH.score+(first?25:0);
+ FSH.result={score:FSH.score,best:newBest?FSH.score:best,shards:gain,first,cauges:FSH.catches.length};
+ if(!FSH.rewarded){
+  FSH.rewarded=true;
+  if(gain>0)shards+=gain;
+  window.SPUDNIK_MG_DONE=(window.SPUDNIK_MG_DONE||0)+1;
+  try{save()}catch(e){}
+ }
+}
+function fshExit(){FSH.on=false;phase='HOME'}
+function fshUpdate(dt){
+ if(!FSH.on)return;
+ if(FSH.stage==='count'){
+  FSH.count-=dt;
+  if(FSH.count<=0)FSH.stage='cast';
+  return;
+ }
+ if(FSH.stage==='cast'){
+  FSH.marker+=FSH.dir*FSH.speed*dt;
+  if(FSH.marker>1){FSH.marker=1;FSH.dir=-1}
+  if(FSH.marker<0){FSH.marker=0;FSH.dir=1}
+  return;
+ }
+ if(FSH.stage==='result'){
+  FSH.pause-=dt;
+  if(FSH.pause<=0){
+   FSH.cast++;
+   if(FSH.cast>=8)fshFinish();
+   else{fshNextCast();FSH.stage='cast'}
+  }
+ }
+}
+function fshFish(g,cx,cy,s,col){
+ g.save();g.translate(cx,cy);g.scale(s,s);
+ g.fillStyle=col;g.beginPath();g.ellipse(0,0,22,12,0,0,6.283);g.fill();
+ g.beginPath();g.moveTo(-20,0);g.lineTo(-34,-10);g.lineTo(-34,10);g.closePath();g.fill();
+ g.fillStyle='#fff';g.beginPath();g.arc(12,-3,3,0,6.283);g.fill();
+ g.fillStyle='#000';g.beginPath();g.arc(13,-3,1.5,0,6.283);g.fill();
+ g.restore();
+}
+function fshDraw(){
+ const g=x;
+ g.save();
+ const G=g.createLinearGradient(0,0,0,H);
+ G.addColorStop(0,'#0a1a2f');G.addColorStop(1,'#061022');
+ g.fillStyle=G;g.fillRect(0,0,W,H);
+ drawText('NULL WATERS // FISHING',W/2,60,26,'#62d9ff','center','900');
+ drawText('SPACE / CLICK = REEL  •  ESC = HOME',W/2,92,13,'#8fa0c8','center');
+ drawText('CAST '+Math.min(FSH.cast+1,8)+'/8',W/2,140,18,'#fff','center','900');
+ drawText('SCORE '+FSH.score+' ◆',W/2,168,16,'#ffd34d','center');
+ if(FSH.target&&FSH.stage!=='done'){
+  const bob=Math.sin(Date.now()/400)*6;
+  fshFish(g,W/2,250+bob,1.6,'#62d9ff');
+  drawText(FSH.target[0]+'  •  '+FSH.target[1]+' ◆',W/2,310,20,'#8ff5ff','center','900');
+ }
+ // timing bar
+ const bx=340,bw=600,by=420,bh=34;
+ g.fillStyle='#0d1830';g.fillRect(bx,by,bw,bh);
+ g.strokeStyle='#2a3c5f';g.lineWidth=2;g.strokeRect(bx,by,bw,bh);
+ g.fillStyle='rgba(57,255,20,.35)';g.fillRect(bx+FSH.zoneStart*bw,by,FSH.zoneWidth*bw,bh);
+ g.strokeStyle='#39ff14';g.lineWidth=2;g.strokeRect(bx+FSH.zoneStart*bw,by,FSH.zoneWidth*bw,bh);
+ const mx=bx+FSH.marker*bw;
+ g.save();g.shadowColor='#fff';g.shadowBlur=12;g.strokeStyle='#fff';g.lineWidth=4;
+ g.beginPath();g.moveTo(mx,by-8);g.lineTo(mx,by+bh+8);g.stroke();g.restore();
+ drawText('REEL ZONE',bx+FSH.zoneStart*bw+FSH.zoneWidth*bw/2,by-16,12,'#39ff14','center');
+ if(FSH.stage==='result'){
+  drawText(FSH.lastText,W/2,510,26,FSH.lastGood?'#39ff14':'#ff5d7d','center','900');
+ }
+ // catches log
+ const recent=FSH.catches.slice(-4);
+ drawText('CAUGHT: '+(recent.length?recent.map(c=>c[0]+' +'+c[1]).join('  •  '):'—'),W/2,580,14,'#8fa0c8','center');
+ if(FSH.stage==='count'){
+  g.fillStyle='rgba(6,16,34,.7)';g.fillRect(0,0,W,H);
+  drawText(String(Math.max(1,Math.ceil(FSH.count))),W/2,H/2,120,'#62d9ff','center','900');
+  drawText('GET READY',W/2,H/2+90,24,'#fff','center');
+ }
+ if(FSH.stage==='done'&&FSH.result){
+  g.fillStyle='rgba(6,16,34,.88)';g.fillRect(0,0,W,H);
+  const r=FSH.result;
+  drawText('TRIP COMPLETE',W/2,220,40,'#62d9ff','center','900');
+  drawText('SCORE '+r.score+' ◆'+(r.best===r.score?'  •  NEW BEST!':''),W/2,290,24,'#fff','center');
+  drawText('FISH CAUGHT '+r.cauges+'/8',W/2,340,20,'#8ff5ff','center');
+  drawText('+'+r.shards+' ◆ SHARDS'+(r.first?'  (FIRST TRIP +25)':''),W/2,390,22,'#ffd34d','center');
+  drawText('SIGNALS CLEARED: '+(window.SPUDNIK_MG_DONE||0),W/2,430,16,'#7ee8ff','center');
+  drawText('ENTER = FISH AGAIN   •   ESC = HOME',W/2,520,16,'#8fa0c8','center');
+ }
+ g.restore();
+}
+const FSH_OLD_UPDATE=update;
+update=function(dt){if(FSH.on){fshUpdate(dt);return}FSH_OLD_UPDATE(dt)};
+const FSH_OLD_DRAW=draw;
+draw=function(){if(FSH.on){fshDraw();return}FSH_OLD_DRAW()};
+addEventListener('keydown',e=>{
+ if(!FSH.on)return;
+ const k=(e.key||'').toLowerCase();
+ if(k==='escape'){fshExit();return}
+ if(FSH.stage==='done'&&k==='enter'){fshStart();return}
+ if(k===' '){e.preventDefault();fshReel()}
+});
+x.canvas.addEventListener('pointerdown',e=>{
+ if(!FSH.on)return;
+ if(FSH.stage==='done'){fshExit();return}
+ fshReel();
+});
+const fshBtn=document.createElement('button');
+fshBtn.style.cssText='position:fixed;z-index:50;background:#0a1a2f;color:#62d9ff;border:2px solid #62d9ff;border-radius:10px;font-weight:900;text-align:center;cursor:pointer;white-space:nowrap';
+fshBtn.textContent='🎣 NULL WATERS';
+fshBtn.onclick=()=>{fshBtn.blur();fshStart()};
+document.body.appendChild(fshBtn);
+setInterval(()=>{try{
+ const r=x.canvas.getBoundingClientRect(),k=r.width/1280;
+ const show=phase==='HOME'&&menuTab==='play'&&innerWidth>innerHeight&&!FSH.on;
+ fshBtn.style.display=show?'block':'none';
+ if(show){
+  Object.assign(fshBtn.style,{left:r.left+466*k+'px',top:r.top+606*k+'px',width:200*k+'px',height:44*k+'px',lineHeight:44*k+'px',fontSize:13*k+'px'});
+  let best=0;try{best=localStorage.getItem('spudnik_fish_best')||0}catch(e){}
+  fshBtn.textContent='🎣 NULL WATERS • BEST '+best;
+ }
+}catch(e){}},200);
+window.SPUDNIK_V198={version:'V198 // NULL WATERS FISHING MINIGAME'};
 
 </script>
 </body></html>
