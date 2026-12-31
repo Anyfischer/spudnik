@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>SPUDNIK V204 // BLACK SCREEN FIX &amp; RECOVERY WATCHDOGS</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>SPUDNIK V205 // ON-SCREEN ERROR DIAGNOSTICS</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#03040a;color:#e9ecff;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;touch-action:none;-webkit-user-select:none;user-select:none}body{display:grid;place-items:center}canvas{width:min(1280px,100vw,168.4vh);height:auto;aspect-ratio:1280/760;image-rendering:auto;display:block;background:#050711;border:1px solid #4d567c;border-radius:10px;box-shadow:0 0 0 1px #ffffff08,0 0 30px #8b2cff35,0 0 90px #ff1f3d22,0 20px 70px #000;cursor:crosshair;touch-action:none}#tip{position:fixed;left:10px;bottom:8px;background:#050711dd;border:1px solid #39ff1455;border-radius:8px;padding:7px 10px;font-size:12px;color:#aeb8d3}
 #joyBase{position:fixed;left:34px;bottom:34px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,#0d1226aa,#05060fcc);border:2px solid #39ff1455;display:none;touch-action:none;z-index:20}
@@ -4566,7 +4566,7 @@ try{const rh=document.getElementById('rotateHint');if(rh){const n=document.creat
 /* 3. error banner + crash-proof main loop: one bad frame can no longer freeze the whole game */
 const bn=document.createElement('div');bn.style.cssText='position:fixed;left:50%;top:8px;transform:translateX(-50%);background:#3a0a14ee;border:1px solid #ff3d5a;color:#ffd0d8;font:12px sans-serif;padding:6px 12px;border-radius:8px;z-index:70;pointer-events:none;display:none;max-width:90vw';document.body.appendChild(bn);
 let errLast='',errT=0,consec=0;window.__v106Fps=60;let __v106LastFrame=performance.now();
-function rep(tag,e){const msg=tag+': '+String(e&&e.message||e).slice(0,90);window.__lastErr=msg+' | '+String(e&&e.stack||'').split('\n').slice(0,3).join(' ');if(msg!==errLast){errLast=msg;console.error(e)}bn.textContent='Recovered from an error ('+msg+') - game kept running';bn.style.display='block';clearTimeout(errT);errT=setTimeout(()=>bn.style.display='none',5000)}
+function rep(tag,e){const msg=tag+': '+String(e&&e.message||e).slice(0,90);window.__lastErr=msg+' | '+String(e&&e.stack||'').split('\n').slice(0,3).join(' ');window.__lastErrT=Date.now();if(msg!==errLast){errLast=msg;console.error(e)}bn.textContent='Recovered from an error ('+msg+') - game kept running';bn.style.display='block';clearTimeout(errT);errT=setTimeout(()=>bn.style.display='none',5000)}
 function heal(){try{enemies=enemies.filter(e=>e&&isFinite(e.x)&&isFinite(e.y)&&isFinite(e.hp))}catch(e){}try{pshots=pshots.filter(s=>s&&isFinite(s.x)&&isFinite(s.y))}catch(e){}try{if(!isFinite(p.hp))p.hp=stats.maxHp||100;if(!isFinite(p.x)||!isFinite(p.y)){p.x=W/2;p.y=H/2}}catch(e){}}
 
 /* ---------- V105 adaptive render scale: fewer pixels when the machine struggles (F7 = manual) ---------- */
@@ -4583,7 +4583,7 @@ loop=function(t){
  try{const rawFrameDt=Math.max(.001,(t-__v106LastFrame)/1000);__v106LastFrame=t;window.__v106Fps=window.__v106Fps*.85+(1/rawFrameDt)*.15;const dt=Math.min(.033,(t-last)/1000);last=t;dtGlobal=dt;update(dt)}catch(e){bad=true;rep('update',e)}
  try{if(fx.length>260)fx.splice(0,fx.length-260);if(typeof texts!=='undefined'&&texts.length>70)texts.splice(0,texts.length-70);if(typeof fl!=='undefined'){if(fl.length>60)fl.splice(0,fl.length-60);if(eb.length>140)eb.splice(0,eb.length-140);if(rings.length>40)rings.splice(0,rings.length-40);if(beams.length>20)beams.splice(0,beams.length-20);if(trails.length>60)trails.splice(0,trails.length-60);if(loot.length>150)loot.splice(0,loot.length-150);if(pshots.length>300)pshots.splice(0,pshots.length-300)}}catch(e){}
  try{adaptRS()}catch(e){}
- try{x.filter='none';x.globalAlpha=1;x.globalCompositeOperation='source-over';x.shadowBlur=0}catch(_){}try{draw()}catch(e){bad=true;rep('draw',e);try{x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.shadowBlur=0;x.setLineDash([]);x.filter='none';x.fillStyle='#05070f';x.fillRect(0,0,1280,760);x.fillStyle='#8fa0c8';x.font='14px sans-serif';x.textAlign='center';x.fillText('RECOVERING VIEW - '+(phase||'HOME'),640,380)}catch(_){}}
+ try{x.setTransform(1,0,0,1,0,0);x.filter='none';x.globalAlpha=1;x.globalCompositeOperation='source-over';x.shadowBlur=0}catch(_){}try{draw()}catch(e){bad=true;rep('draw',e);try{x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.shadowBlur=0;x.setLineDash([]);x.filter='none';x.fillStyle='#05070f';x.fillRect(0,0,1280,760);x.fillStyle='#8fa0c8';x.font='14px sans-serif';x.textAlign='center';x.fillText('RECOVERING VIEW - '+(phase||'HOME'),640,380)}catch(_){}}try{if(window.__lastErr&&Date.now()-(window.__lastErrT||0)<15000){x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.filter='none';x.fillStyle='rgba(0,0,0,.65)';x.fillRect(0,690,1280,70);x.fillStyle='#ff8f8f';x.font='11px monospace';x.textAlign='left';var __e=String(window.__lastErr);x.fillText('LAST ERROR: '+__e.slice(0,140),10,715);x.fillText(__e.slice(140,280),10,735);x.fillText(__e.slice(280,420),10,755);x.restore()}}catch(_){}
  try{const inGame=['ACTIVE','BOSS','PREP'].includes(phase);joyBase.style.visibility=inGame?'visible':'hidden';dashBtn.style.visibility=inGame?'visible':'hidden'}catch(e){}
  if(bad){consec++;if(consec%30===1)heal();if(consec>240&&(phase==='ACTIVE'||phase==='BOSS')){consec=0;try{enemies.length=0;boss=null;pshots.length=0;phase='SHOP';makeShop()}catch(e){}}else if(consec>480&&(phase==='SHOP'||phase==='PREP')){consec=0;try{phase='HOME'}catch(e){}}}else consec=0;
  requestAnimationFrame(loop)};
@@ -7095,7 +7095,7 @@ G.push({id:'drone',name:'DRONE DEFENCE',icon:'🛡',col:'#4dff9c',how:['Protect 
    h.V80Wrap(s[2],cx2+8,cy2+44,66,7.5,'#b9c4e4',10,3)});
   /* ---------- status bar ---------- */
   x.fillStyle='rgba(6,8,22,.9)';x.fillRect(0,704,W,56);x.strokeStyle='#2b3566';x.lineWidth=1;x.beginPath();x.moveTo(0,704);x.lineTo(W,704);x.stroke();
-  drawText('SPUDNIK PROTOCOL  V204',36,738,9,'#8fa0c8','left');drawText('STATUS: ONLINE',250,738,9,'#7dffb0','left');
+  drawText('SPUDNIK PROTOCOL  V205',36,738,9,'#8fa0c8','left');drawText('STATUS: ONLINE',250,738,9,'#7dffb0','left');
   drawText('WEAPONS  '+(typeof WEAPONS!=='undefined'?WEAPONS.length:0),500,738,9,'#c8d4ee','left');drawText('PILOTS  '+SKINS.length,640,738,9,'#c8d4ee','left');drawText('BOSSES  100  +  2 ETERNAL',770,738,9,'#ffd35a','left');drawText('1,000 WAVES',1000,738,9,'#c8d4ee','left');
  };
 
@@ -7805,7 +7805,7 @@ drawWeaponIcon=function(model,accent,scale,rarity,ax,ay,angle,wid){
   for(let k=0;k<=n*2;k++){const a=a0+k*Math.PI/n,q=r*(k%2?(i%3===0?1.15:1.35):1.5);k?x.lineTo(cx+Math.cos(a)*q,cy+Math.sin(a)*q):x.moveTo(cx+Math.cos(a)*q,cy+Math.sin(a)*q)}x.stroke();
   for(let k=0;k<1+Math.floor(i/6);k++){const a=-a0*2+k*TAU/(1+Math.floor(i/6));x.beginPath();x.arc(cx+Math.cos(a)*r*1.15,cy+Math.sin(a)*r*1.15,Math.max(1.5,r*.11),0,TAU);x.fill()}
   x.restore()};
- const dr=draw;draw=function(){dr();if(phase==='HOME')drawText('V204',W-30,H-12,13,'#ffd34d','right','900')};
+ const dr=draw;draw=function(){dr();if(phase==='HOME')drawText('V205',W-30,H-12,13,'#ffd34d','right','900')};
 })();</script>
 <script>/* V159: ten distinct boss bodies, compact size, focused full-screen boss arena */
 (function(){const TAU=Math.PI*2,O='#05030a';
@@ -9104,7 +9104,7 @@ window.V132Home=function(h){
   h.V80Wrap(st[2],cx2+38,cy2+42,210,8,'#b9c4e4',10,2);});
  /* status bar */
  x.fillStyle='rgba(6,8,22,.9)';x.fillRect(0,704,W,56);x.strokeStyle='#2b3566';x.lineWidth=1;x.beginPath();x.moveTo(0,704);x.lineTo(W,704);x.stroke();
- drawText('SPUDNIK PROTOCOL  V204',36,738,9,'#8fa0c8','left');
+ drawText('SPUDNIK PROTOCOL  V205',36,738,9,'#8fa0c8','left');
  drawText('STATUS: ONLINE',250,738,9,'#7dffb0','left');
  drawText('WEAPONS  '+(typeof WEAPONS!=='undefined'?WEAPONS.length:0),500,738,9,'#c8d4ee','left');
  drawText('PILOTS  '+SKINS.length,640,738,9,'#c8d4ee','left');
@@ -9190,7 +9190,7 @@ window.V132Home=function(h){
  drawText(String(gold||0),RX+290,426,34,'#ffd45f','left');
  /* status bar */
  x.fillStyle='rgba(6,8,22,.9)';x.fillRect(0,704,W,56);x.strokeStyle='#2b3566';x.lineWidth=1;x.beginPath();x.moveTo(0,704);x.lineTo(W,704);x.stroke();
- drawText('SPUDNIK PROTOCOL  V204',36,738,9,'#8fa0c8','left');
+ drawText('SPUDNIK PROTOCOL  V205',36,738,9,'#8fa0c8','left');
  drawText('STATUS: ONLINE',250,738,9,'#7dffb0','left');
  drawText('WEAPONS  '+(typeof WEAPONS!=='undefined'?WEAPONS.length:0),500,738,9,'#c8d4ee','left');
  drawText('PILOTS  '+SKINS.length,640,738,9,'#c8d4ee','left');
@@ -9903,6 +9903,6 @@ window.SPUDNIK_V203={version:'V203 // SPRITE-CACHED MODELS + FILTER LAG FIX',cac
   try{var B=window.SPUDNIK_V130_BOSS;if(B&&B.status){var s=B.status();if(s.active){if(window.__cineT===s.t&&window.__cineK===s.kind)B.forceClear();window.__cineT=s.t;window.__cineK=s.kind}else{window.__cineT=-1;window.__cineK=null}}}catch(e){}
   try{if(window.SPUDNIK_CUTSCENE&&SPUDNIK_CUTSCENE()){if(!window.__cutSince)window.__cutSince=Date.now();else if(Date.now()-window.__cutSince>6000&&window.SPUDNIK_CUTSCENE_CLEAR){SPUDNIK_CUTSCENE_CLEAR();window.__cutSince=0}}else window.__cutSince=0}catch(e){}
  },5000);
- window.SPUDNIK_V204={version:'V204 // BLACK SCREEN FIX: recovery watchdogs, cine safety, modal force-close, draw fallback'};
+ window.SPUDNIK_V204={version:'V204 // BLACK SCREEN FIX: recovery watchdogs, cine safety, modal force-close, draw fallback'};window.SPUDNIK_V205={version:'V205 // ON-SCREEN ERROR DIAGNOSTICS: loop-level error text + transform reset'};
 })();</script>
 </body></html>
