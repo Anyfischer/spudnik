@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>SPUDNIK V200 // COMMAND DECK RESTORE &amp; PILOT ARSENAL</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>SPUDNIK V201 // COMMAND DECK RESTORE &amp; PILOT ARSENAL</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#03040a;color:#e9ecff;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;touch-action:none;-webkit-user-select:none;user-select:none}body{display:grid;place-items:center}canvas{width:min(1280px,100vw,168.4vh);height:auto;aspect-ratio:1280/760;image-rendering:auto;display:block;background:#050711;border:1px solid #4d567c;border-radius:10px;box-shadow:0 0 0 1px #ffffff08,0 0 30px #8b2cff35,0 0 90px #ff1f3d22,0 20px 70px #000;cursor:crosshair;touch-action:none}#tip{position:fixed;left:10px;bottom:8px;background:#050711dd;border:1px solid #39ff1455;border-radius:8px;padding:7px 10px;font-size:12px;color:#aeb8d3}
 #joyBase{position:fixed;left:34px;bottom:34px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,#0d1226aa,#05060fcc);border:2px solid #39ff1455;display:none;touch-action:none;z-index:20}
@@ -12,7 +12,7 @@
 @media (max-width:900px) and (orientation:portrait){#rotateHint{display:flex}}
 @media (hover:none) and (pointer:coarse){#joyBase,#dashBtn{display:flex}#tip{display:none}}
 @media (max-width:900px){canvas{border-radius:0;border-left:0;border-right:0}}
-</style><style id="v36-visual-overhaul">html,body{background:radial-gradient(circle at 50% 18%,#11182c 0%,#050711 45%,#020308 100%)}canvas{border:1px solid #59627f!important;border-radius:10px;box-shadow:0 0 0 1px #101528,0 20px 90px #000,0 0 70px #6d5cff22!important}#tip{backdrop-filter:blur(10px);box-shadow:0 8px 30px #0009;letter-spacing:.04em}</style></head><body><script>addEventListener('keydown',e=>{const d=document.getElementById('ctl'),open=d&&d.style.display==='block';
+</style><style id="v36-visual-overhaul">html,body{background:radial-gradient(circle at 50% 18%,#11182c 0%,#050711 45%,#020308 100%)}canvas{border:1px solid #59627f!important;border-radius:10px;box-shadow:0 0 0 1px #101528,0 8px 24px #000!important}#tip{box-shadow:0 8px 30px #0009;letter-spacing:.04em}</style></head><body><script>addEventListener('keydown',e=>{const d=document.getElementById('ctl'),open=d&&d.style.display==='block';
 if(window.CTL&&(['Backquote','F2','IntlBackslash','Insert'].includes(e.code)||['§','²','`','~'].includes(e.key)||(open&&e.key==='Escape'))){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)CTL()}
 else if(d&&d.contains(e.target))e.stopImmediatePropagation()},true);</script>
 <script>addEventListener('keydown',e=>{const t=e.target;if(t&&t.tagName==='INPUT'&&e.key!=='Escape'){e.stopImmediatePropagation();if(t.id==='hdin'&&window.HDKEY)HDKEY(e)}},true)</script>
@@ -2577,7 +2577,7 @@ const savePrefs=()=>{try{localStorage.setItem(PK,JSON.stringify(prefs))}catch(e)
 
 /* toast */
 const toastEl=document.createElement('div');
-toastEl.style.cssText='position:fixed;top:14px;left:50%;transform:translateX(-50%) translateY(-20px);opacity:0;transition:.25s;background:#050711ee;border:1px solid #5ff2ff66;border-radius:8px;padding:8px 16px;font-size:12px;letter-spacing:.08em;color:#dfe7ff;z-index:60;pointer-events:none;backdrop-filter:blur(8px)';
+toastEl.style.cssText='position:fixed;top:14px;left:50%;transform:translateX(-50%) translateY(-20px);opacity:0;transition:.25s;background:#050711ee;border:1px solid #5ff2ff66;border-radius:8px;padding:8px 16px;font-size:12px;letter-spacing:.08em;color:#dfe7ff;z-index:60;pointer-events:none;';
 document.body.appendChild(toastEl);let tt=0;
 function toast(m){toastEl.textContent=m;toastEl.style.opacity=1;toastEl.style.transform='translateX(-50%) translateY(0)';clearTimeout(tt);tt=setTimeout(()=>{toastEl.style.opacity=0;toastEl.style.transform='translateX(-50%) translateY(-20px)'},1600)}
 
@@ -2628,7 +2628,7 @@ addEventListener('unhandledrejection',e=>report('promise',e.reason));
 const canPause=()=>['ACTIVE','BOSS','PREP'].includes(phase);
 function autoPause(){if(canPause()&&!paused){paused=true}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)autoPause();else if(audio&&audio.state==='suspended')audio.resume().catch(()=>{})});
-addEventListener('blur',autoPause);
+
 addEventListener('pagehide',()=>{try{save()}catch(e){}});
 
 /* keys: M mute, [ ] volume */
@@ -7098,7 +7098,7 @@ G.push({id:'drone',name:'DRONE DEFENCE',icon:'🛡',col:'#4dff9c',how:['Protect 
    h.V80Wrap(s[2],cx2+8,cy2+44,66,7.5,'#b9c4e4',10,3)});
   /* ---------- status bar ---------- */
   x.fillStyle='rgba(6,8,22,.9)';x.fillRect(0,704,W,56);x.strokeStyle='#2b3566';x.lineWidth=1;x.beginPath();x.moveTo(0,704);x.lineTo(W,704);x.stroke();
-  drawText('SPUDNIK PROTOCOL  V200',36,738,9,'#8fa0c8','left');drawText('STATUS: ONLINE',250,738,9,'#7dffb0','left');
+  drawText('SPUDNIK PROTOCOL  V201',36,738,9,'#8fa0c8','left');drawText('STATUS: ONLINE',250,738,9,'#7dffb0','left');
   drawText('WEAPONS  '+(typeof WEAPONS!=='undefined'?WEAPONS.length:0),500,738,9,'#c8d4ee','left');drawText('PILOTS  '+SKINS.length,640,738,9,'#c8d4ee','left');drawText('BOSSES  100  +  2 ETERNAL',770,738,9,'#ffd35a','left');drawText('1,000 WAVES',1000,738,9,'#c8d4ee','left');
  };
 
@@ -7808,7 +7808,7 @@ drawWeaponIcon=function(model,accent,scale,rarity,ax,ay,angle,wid){
   for(let k=0;k<=n*2;k++){const a=a0+k*Math.PI/n,q=r*(k%2?(i%3===0?1.15:1.35):1.5);k?x.lineTo(cx+Math.cos(a)*q,cy+Math.sin(a)*q):x.moveTo(cx+Math.cos(a)*q,cy+Math.sin(a)*q)}x.stroke();
   for(let k=0;k<1+Math.floor(i/6);k++){const a=-a0*2+k*TAU/(1+Math.floor(i/6));x.beginPath();x.arc(cx+Math.cos(a)*r*1.15,cy+Math.sin(a)*r*1.15,Math.max(1.5,r*.11),0,TAU);x.fill()}
   x.restore()};
- const dr=draw;draw=function(){dr();if(phase==='HOME')drawText('V200',W-30,H-12,13,'#ffd34d','right','900')};
+ const dr=draw;draw=function(){dr();if(phase==='HOME')drawText('V201',W-30,H-12,13,'#ffd34d','right','900')};
 })();</script>
 <script>/* V159: ten distinct boss bodies, compact size, focused full-screen boss arena */
 (function(){const TAU=Math.PI*2,O='#05030a';
@@ -8301,7 +8301,7 @@ const dg=draw;draw=function(){dg();if(!live()||paused||(window.SPUDNIK_CINEMA&&S
  x.fillStyle='rgba(4,6,18,.8)';x.fillRect(440,726,400,28);x.fillStyle=S.charge>=100?'#ffd34d':'#7b5cff';x.fillRect(444,730,392*S.charge/100,8);
  const b=S.bounty;drawText((S.charge>=100?'PRESS V: NOVA':'NOVA '+Math.floor(S.charge)+'%')+(b?'   |   '+b.name+' '+Math.floor(b.have)+'/'+b.need+(b.t?' kills':'s'):''),640,750,11,'#fff','center');
  if(S.mt>0)drawText(S.msg,640,150,20,'#ffd34d','center');x.restore()};
-const pause=()=>{if(live()&&!paused)paused=true};addEventListener('blur',pause);document.addEventListener('visibilitychange',()=>document.hidden&&pause());
+const pause=()=>{if(live()&&!paused)paused=true};document.addEventListener('visibilitychange',()=>document.hidden&&pause());
 const mk=css=>{const d=document.createElement('button');d.style.cssText='position:fixed;display:none;cursor:pointer;font:700 12px sans-serif;color:#fff;background:#141033;border:2px solid #7b5cff;border-radius:9px;'+css;document.body.appendChild(d);return d};
 const btn=mk('z-index:50'),card=mk('z-index:80;left:50%;top:50%;transform:translate(-50%,-50%);padding:24px 36px;white-space:pre;line-height:2');
 btn.textContent='📜 RUN LOG';card.onclick=()=>card.style.display='none';
@@ -9236,7 +9236,7 @@ window.V132Home=function(h){
   h.V80Wrap(st[2],cx2+38,cy2+42,210,8,'#b9c4e4',10,2);});
  /* status bar */
  x.fillStyle='rgba(6,8,22,.9)';x.fillRect(0,704,W,56);x.strokeStyle='#2b3566';x.lineWidth=1;x.beginPath();x.moveTo(0,704);x.lineTo(W,704);x.stroke();
- drawText('SPUDNIK PROTOCOL  V200',36,738,9,'#8fa0c8','left');
+ drawText('SPUDNIK PROTOCOL  V201',36,738,9,'#8fa0c8','left');
  drawText('STATUS: ONLINE',250,738,9,'#7dffb0','left');
  drawText('WEAPONS  '+(typeof WEAPONS!=='undefined'?WEAPONS.length:0),500,738,9,'#c8d4ee','left');
  drawText('PILOTS  '+SKINS.length,640,738,9,'#c8d4ee','left');
@@ -9322,7 +9322,7 @@ window.V132Home=function(h){
  drawText(String(gold||0),RX+290,426,34,'#ffd45f','left');
  /* status bar */
  x.fillStyle='rgba(6,8,22,.9)';x.fillRect(0,704,W,56);x.strokeStyle='#2b3566';x.lineWidth=1;x.beginPath();x.moveTo(0,704);x.lineTo(W,704);x.stroke();
- drawText('SPUDNIK PROTOCOL  V200',36,738,9,'#8fa0c8','left');
+ drawText('SPUDNIK PROTOCOL  V201',36,738,9,'#8fa0c8','left');
  drawText('STATUS: ONLINE',250,738,9,'#7dffb0','left');
  drawText('WEAPONS  '+(typeof WEAPONS!=='undefined'?WEAPONS.length:0),500,738,9,'#c8d4ee','left');
  drawText('PILOTS  '+SKINS.length,640,738,9,'#c8d4ee','left');
@@ -9925,4 +9925,5 @@ window.SPUDNIK_V198={version:'V198 // NULL WATERS FISHING MINIGAME'};
 </script>
 <script>window.SPUDNIK_V199={version:'V199 // ARSENAL MODEL FIX + HOME CLEANUP'};</script>
 <script>window.SPUDNIK_V200={version:'V200 // CODEX TEXT FIXES + ADMIN VERIFIED'};</script>
+<script>window.SPUDNIK_V201={version:'V201 // PAUSE + PERFORMANCE FIXES'};</script>
 </body></html>
