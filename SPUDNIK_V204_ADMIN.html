@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>SPUDNIK V203 // COMMAND DECK RESTORE &amp; PILOT ARSENAL</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>SPUDNIK V204 // BLACK SCREEN FIX &amp; RECOVERY WATCHDOGS</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#03040a;color:#e9ecff;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;touch-action:none;-webkit-user-select:none;user-select:none}body{display:grid;place-items:center}canvas{width:min(1280px,100vw,168.4vh);height:auto;aspect-ratio:1280/760;image-rendering:auto;display:block;background:#050711;border:1px solid #4d567c;border-radius:10px;box-shadow:0 0 0 1px #ffffff08,0 0 30px #8b2cff35,0 0 90px #ff1f3d22,0 20px 70px #000;cursor:crosshair;touch-action:none}#tip{position:fixed;left:10px;bottom:8px;background:#050711dd;border:1px solid #39ff1455;border-radius:8px;padding:7px 10px;font-size:12px;color:#aeb8d3}
 #joyBase{position:fixed;left:34px;bottom:34px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,#0d1226aa,#05060fcc);border:2px solid #39ff1455;display:none;touch-action:none;z-index:20}
@@ -4586,9 +4586,9 @@ loop=function(t){
  try{const rawFrameDt=Math.max(.001,(t-__v106LastFrame)/1000);__v106LastFrame=t;window.__v106Fps=window.__v106Fps*.85+(1/rawFrameDt)*.15;const dt=Math.min(.033,(t-last)/1000);last=t;dtGlobal=dt;update(dt)}catch(e){bad=true;rep('update',e)}
  try{if(fx.length>260)fx.splice(0,fx.length-260);if(typeof texts!=='undefined'&&texts.length>70)texts.splice(0,texts.length-70);if(typeof fl!=='undefined'){if(fl.length>60)fl.splice(0,fl.length-60);if(eb.length>140)eb.splice(0,eb.length-140);if(rings.length>40)rings.splice(0,rings.length-40);if(beams.length>20)beams.splice(0,beams.length-20);if(trails.length>60)trails.splice(0,trails.length-60);if(loot.length>150)loot.splice(0,loot.length-150);if(pshots.length>300)pshots.splice(0,pshots.length-300)}}catch(e){}
  try{adaptRS()}catch(e){}
- try{draw()}catch(e){bad=true;rep('draw',e);try{x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.shadowBlur=0;x.setLineDash([])}catch(_){}}
+ try{x.filter='none';x.globalAlpha=1;x.globalCompositeOperation='source-over';x.shadowBlur=0}catch(_){}try{draw()}catch(e){bad=true;rep('draw',e);try{x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.shadowBlur=0;x.setLineDash([]);x.filter='none';x.fillStyle='#05070f';x.fillRect(0,0,1280,760);x.fillStyle='#8fa0c8';x.font='14px sans-serif';x.textAlign='center';x.fillText('RECOVERING VIEW - '+(phase||'HOME'),640,380)}catch(_){}}
  try{const inGame=['ACTIVE','BOSS','PREP'].includes(phase);joyBase.style.visibility=inGame?'visible':'hidden';dashBtn.style.visibility=inGame?'visible':'hidden'}catch(e){}
- if(bad){consec++;if(consec%30===1)heal();if(consec>240&&(phase==='ACTIVE'||phase==='BOSS')){consec=0;try{enemies.length=0;boss=null;pshots.length=0;phase='SHOP';makeShop()}catch(e){}}}else consec=0;
+ if(bad){consec++;if(consec%30===1)heal();if(consec>240&&(phase==='ACTIVE'||phase==='BOSS')){consec=0;try{enemies.length=0;boss=null;pshots.length=0;phase='SHOP';makeShop()}catch(e){}}else if(consec>480&&(phase==='SHOP'||phase==='PREP')){consec=0;try{phase='HOME'}catch(e){}}}else consec=0;
  requestAnimationFrame(loop)};
 /* 4. visible PREV / NEXT / BACK buttons on every menu sub-screen (the click zones always existed but were invisible) + Esc = back */
 
@@ -4821,7 +4821,7 @@ try{Object.defineProperty(window,'enemyForgeDetails',{configurable:true,get(){re
   document.addEventListener('visibilitychange',function(){
     if(document.hidden){hiddenAt=performance.now();return;}
     if(hiddenAt){const elapsed=Math.min(5000,performance.now()-hiddenAt);
-      try{last=performance.now();dtGlobal=Math.min(.033,elapsed/1000);}catch(e){}
+      try{dtGlobal=Math.min(.033,elapsed/1000);}catch(e){}
       hiddenAt=0;
     }
   });
@@ -6550,7 +6550,7 @@ window.SPUDNIK_LORE=[
  const baseUpdate=update;
  update=function(dt){
   if(!(dt>=0&&dt<1))dt=dt>0?.033:.016;
-  const M=window.SPUDNIK_MODAL;if(M&&M.active&&M.active()){M.update(Math.min(dt,.05));return}
+  const M=window.SPUDNIK_MODAL;if(M&&M.active&&M.active()){if(cine&&(performance.now()-cine.wall>(cine.duration+2.5)*1000))cine=null;M.update(Math.min(dt,.05));return}
   if(!boss&&window.BOSS_HAZARDS&&window.BOSS_HAZARDS.length)window.BOSS_HAZARDS.length=0;
   if(cine){
    if(!live()||performance.now()-cine.wall>(cine.duration+2.5)*1000){cine=null}   /* boss gone / safety net */
@@ -6875,9 +6875,9 @@ G.push({id:'drone',name:'DRONE DEFENCE',icon:'🛡',col:'#4dff9c',how:['Protect 
     s.sp-=dt;if(s.sp<=0){s.sp=Math.max(.28,.75-s.t*.02);if(Math.random()<.65)s.hz.push({k:'f',x:rn(30,W-30),y:80,vy:rn(190,300),r:15});else{const left=Math.random()<.5;s.hz.push({k:'s',x:left?-20:W+20,y:rn(120,H-40),vx:(left?1:-1)*rn(220,320),r:14})}}
     for(const h of s.hz){if(h.k==='f')h.y+=h.vy*dt;else h.x+=h.vx*dt;if(s.inv<=0&&Math.hypot(h.x-s.px,h.y-s.py)<h.r+11){s.lives--;s.inv=1.2;s.perfect=false;h.dead=true}}
     s.hz=s.hz.filter(h=>!h.dead&&h.y<H+30&&h.x>-40&&h.x<W+40);if(s.lives<=0)s.st='lose';else if(s.t>=22)s.st='win'};
-   s.draw=t=>{x.fillStyle='#02030a';x.fillRect(0,0,W,H);frame('#ff4e6a','SURVIVAL TRIAL: BLACKOUT','Survive  —  '+Math.max(0,22-s.t).toFixed(0)+'s');
-    for(const h of s.hz){const d=Math.hypot(h.x-s.px,h.y-s.py),vis=d<190?1:(d<260?(260-d)/70:0.03);x.globalAlpha=vis;x.fillStyle='#ff4e6a';x.shadowColor='#ff4e6a';x.shadowBlur=14;x.beginPath();x.arc(h.x,h.y,h.r,0,TAU);x.fill()}x.globalAlpha=1;x.shadowBlur=0;
-    const g=x.createRadialGradient(s.px,s.py,10,s.px,s.py,260);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.7,'rgba(0,0,0,.2)');g.addColorStop(1,'rgba(2,3,10,.96)');x.fillStyle=g;x.fillRect(0,64,W,H-64);
+   s.draw=t=>{x.fillStyle='#0a1226';x.fillRect(0,0,W,H);frame('#ff4e6a','SURVIVAL TRIAL: BLACKOUT','Survive  —  '+Math.max(0,22-s.t).toFixed(0)+'s');
+    for(const h of s.hz){const d=Math.hypot(h.x-s.px,h.y-s.py),vis=d<240?1:(d<340?(340-d)/100:0.06);x.globalAlpha=vis;x.fillStyle='#ff4e6a';x.shadowColor='#ff4e6a';x.shadowBlur=14;x.beginPath();x.arc(h.x,h.y,h.r,0,TAU);x.fill()}x.globalAlpha=1;x.shadowBlur=0;
+    const g=x.createRadialGradient(s.px,s.py,10,s.px,s.py,340);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.7,'rgba(0,0,0,.12)');g.addColorStop(1,'rgba(2,3,10,.78)');x.fillStyle=g;x.fillRect(0,64,W,H-64);
     x.save();x.globalAlpha=s.inv>0&&Math.floor(t*14)%2?.35:1;x.translate(s.px,s.py);x.fillStyle='#bfe8ff';x.shadowColor='#6ad';x.shadowBlur=16;x.beginPath();x.arc(0,0,11,0,TAU);x.fill();x.restore();hearts(s.lives,3,W-110,52)}; return s}});
 
  /* ---------------- the modal: offer / intro -> play -> result ---------------- */
@@ -6888,7 +6888,7 @@ G.push({id:'drone',name:'DRONE DEFENCE',icon:'🛡',col:'#4dff9c',how:['Protect 
   gold+=gld;shards+=sh;if(heal)p.hp=Math.min(stats.maxHp,p.hp+heal);
   if(ok){window.SPUDNIK_MG_DONE=(window.SPUDNIK_MG_DONE||0)+1}try{save()}catch(e){}
   return{gld,sh,heal}}
- window.SPUDNIK_MODAL={active:()=>M.on,
+ window.SPUDNIK_MODAL={active:()=>M.on,forceClose(){if(M.on)finish(true)},
   update(dt){M.t+=dt;
    if(M.mode==='intro'){if(CLICK||down('Enter')||down('Space')){if(!M.armed){M.armed=true;M.s=M.g.make();M.mode='play';M.t=0}}else M.armed=false;if(down('Escape')&&M.t>.25)finish(true);}
    else if(M.mode==='play'){if(down('Escape')&&M.t>.4){M.mode='result';M.res={ok:false,aborted:true,r:{gld:0,sh:0,heal:0}};M.t=0;return}
@@ -7098,7 +7098,7 @@ G.push({id:'drone',name:'DRONE DEFENCE',icon:'🛡',col:'#4dff9c',how:['Protect 
    h.V80Wrap(s[2],cx2+8,cy2+44,66,7.5,'#b9c4e4',10,3)});
   /* ---------- status bar ---------- */
   x.fillStyle='rgba(6,8,22,.9)';x.fillRect(0,704,W,56);x.strokeStyle='#2b3566';x.lineWidth=1;x.beginPath();x.moveTo(0,704);x.lineTo(W,704);x.stroke();
-  drawText('SPUDNIK PROTOCOL  V203',36,738,9,'#8fa0c8','left');drawText('STATUS: ONLINE',250,738,9,'#7dffb0','left');
+  drawText('SPUDNIK PROTOCOL  V204',36,738,9,'#8fa0c8','left');drawText('STATUS: ONLINE',250,738,9,'#7dffb0','left');
   drawText('WEAPONS  '+(typeof WEAPONS!=='undefined'?WEAPONS.length:0),500,738,9,'#c8d4ee','left');drawText('PILOTS  '+SKINS.length,640,738,9,'#c8d4ee','left');drawText('BOSSES  100  +  2 ETERNAL',770,738,9,'#ffd35a','left');drawText('1,000 WAVES',1000,738,9,'#c8d4ee','left');
  };
 
@@ -7257,7 +7257,7 @@ window.SPUDNIK_V141={version:'V141',changes:['Dedicated SYSTEM home destination'
  const play=o=>{o.t0=performance.now();o.dur=/^(COMMON|UNCOMMON) /.test(o.sub)?1300:2400;S=o};
  window.SPUDNIK_UPGRADE_FX=u=>{if(u)play({title:String(u.name||u.label||u.stat).toUpperCase(),sub:(u.rarity||'Common').toUpperCase()+' UPGRADE',col:{Uncommon:'#69f4b6',Rare:'#62d9ff',Epic:'#c48bff',Legendary:'#ffd34d'}[u.rarity]||'#e8ecff'})};
  window.SPUDNIK_EVOLVE_FX=(it,lvl)=>{if(it)play({title:String(it.name).toUpperCase(),sub:'WEAPON EVOLVED TO TIER '+lvl,col:it.accent||'#ffe66d',it,lvl})};
- window.SPUDNIK_CUTSCENE=()=>!!live();
+ window.SPUDNIK_CUTSCENE=()=>!!live();window.SPUDNIK_CUTSCENE_CLEAR=()=>{S=null};
  const block=e=>{if(!live())return;e.stopImmediatePropagation();e.preventDefault();
   if((e.type==='pointerdown'||(e.type==='keydown'&&!e.repeat&&['Space','Enter','Escape'].includes(e.code)))&&performance.now()-S.t0>350)S.dur=0};
  for(const n of ['keydown','pointerdown','mousedown','click','touchstart'])window.addEventListener(n,block,{capture:true,passive:false});
@@ -7808,7 +7808,7 @@ drawWeaponIcon=function(model,accent,scale,rarity,ax,ay,angle,wid){
   for(let k=0;k<=n*2;k++){const a=a0+k*Math.PI/n,q=r*(k%2?(i%3===0?1.15:1.35):1.5);k?x.lineTo(cx+Math.cos(a)*q,cy+Math.sin(a)*q):x.moveTo(cx+Math.cos(a)*q,cy+Math.sin(a)*q)}x.stroke();
   for(let k=0;k<1+Math.floor(i/6);k++){const a=-a0*2+k*TAU/(1+Math.floor(i/6));x.beginPath();x.arc(cx+Math.cos(a)*r*1.15,cy+Math.sin(a)*r*1.15,Math.max(1.5,r*.11),0,TAU);x.fill()}
   x.restore()};
- const dr=draw;draw=function(){dr();if(phase==='HOME')drawText('V203',W-30,H-12,13,'#ffd34d','right','900')};
+ const dr=draw;draw=function(){dr();if(phase==='HOME')drawText('V204',W-30,H-12,13,'#ffd34d','right','900')};
 })();</script>
 <script>/* V159: ten distinct boss bodies, compact size, focused full-screen boss arena */
 (function(){const TAU=Math.PI*2,O='#05030a';
@@ -9236,7 +9236,7 @@ window.V132Home=function(h){
   h.V80Wrap(st[2],cx2+38,cy2+42,210,8,'#b9c4e4',10,2);});
  /* status bar */
  x.fillStyle='rgba(6,8,22,.9)';x.fillRect(0,704,W,56);x.strokeStyle='#2b3566';x.lineWidth=1;x.beginPath();x.moveTo(0,704);x.lineTo(W,704);x.stroke();
- drawText('SPUDNIK PROTOCOL  V203',36,738,9,'#8fa0c8','left');
+ drawText('SPUDNIK PROTOCOL  V204',36,738,9,'#8fa0c8','left');
  drawText('STATUS: ONLINE',250,738,9,'#7dffb0','left');
  drawText('WEAPONS  '+(typeof WEAPONS!=='undefined'?WEAPONS.length:0),500,738,9,'#c8d4ee','left');
  drawText('PILOTS  '+SKINS.length,640,738,9,'#c8d4ee','left');
@@ -9322,7 +9322,7 @@ window.V132Home=function(h){
  drawText(String(gold||0),RX+290,426,34,'#ffd45f','left');
  /* status bar */
  x.fillStyle='rgba(6,8,22,.9)';x.fillRect(0,704,W,56);x.strokeStyle='#2b3566';x.lineWidth=1;x.beginPath();x.moveTo(0,704);x.lineTo(W,704);x.stroke();
- drawText('SPUDNIK PROTOCOL  V203',36,738,9,'#8fa0c8','left');
+ drawText('SPUDNIK PROTOCOL  V204',36,738,9,'#8fa0c8','left');
  drawText('STATUS: ONLINE',250,738,9,'#7dffb0','left');
  drawText('WEAPONS  '+(typeof WEAPONS!=='undefined'?WEAPONS.length:0),500,738,9,'#c8d4ee','left');
  drawText('PILOTS  '+SKINS.length,640,738,9,'#c8d4ee','left');
@@ -10028,4 +10028,13 @@ v38UniqueWeaponModel=function(w,scale=1,angle=0,showGlow=true){
 };
 window.SPUDNIK_V203={version:'V203 // SPRITE-CACHED MODELS + FILTER LAG FIX',cache:V203_MODEL_CACHE};
 </script>
+<script>/* V204: chain-independent recovery watchdogs + version marker */
+(function(){
+ setInterval(function(){
+  try{var M=window.SPUDNIK_MODAL;if(M&&M.active&&M.active()){var t=Date.now();if(!window.__mgSince)window.__mgSince=t;else if(t-window.__mgSince>90000&&M.forceClose){M.forceClose();window.__mgSince=0}}else window.__mgSince=0}catch(e){}
+  try{var B=window.SPUDNIK_V130_BOSS;if(B&&B.status){var s=B.status();if(s.active){if(window.__cineT===s.t&&window.__cineK===s.kind)B.forceClear();window.__cineT=s.t;window.__cineK=s.kind}else{window.__cineT=-1;window.__cineK=null}}}catch(e){}
+  try{if(window.SPUDNIK_CUTSCENE&&SPUDNIK_CUTSCENE()){if(!window.__cutSince)window.__cutSince=Date.now();else if(Date.now()-window.__cutSince>6000&&window.SPUDNIK_CUTSCENE_CLEAR){SPUDNIK_CUTSCENE_CLEAR();window.__cutSince=0}}else window.__cutSince=0}catch(e){}
+ },5000);
+ window.SPUDNIK_V204={version:'V204 // BLACK SCREEN FIX: recovery watchdogs, cine safety, modal force-close, draw fallback'};
+})();</script>
 </body></html>
