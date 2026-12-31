@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>SPUDNIK V198 // COMMAND DECK RESTORE &amp; PILOT ARSENAL</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>SPUDNIK V199 // COMMAND DECK RESTORE &amp; PILOT ARSENAL</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#03040a;color:#e9ecff;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;touch-action:none;-webkit-user-select:none;user-select:none}body{display:grid;place-items:center}canvas{width:min(1280px,100vw,168.4vh);height:auto;aspect-ratio:1280/760;image-rendering:auto;display:block;background:#050711;border:1px solid #4d567c;border-radius:10px;box-shadow:0 0 0 1px #ffffff08,0 0 30px #8b2cff35,0 0 90px #ff1f3d22,0 20px 70px #000;cursor:crosshair;touch-action:none}#tip{position:fixed;left:10px;bottom:8px;background:#050711dd;border:1px solid #39ff1455;border-radius:8px;padding:7px 10px;font-size:12px;color:#aeb8d3}
 #joyBase{position:fixed;left:34px;bottom:34px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,#0d1226aa,#05060fcc);border:2px solid #39ff1455;display:none;touch-action:none;z-index:20}
@@ -12,7 +12,10 @@
 @media (max-width:900px) and (orientation:portrait){#rotateHint{display:flex}}
 @media (hover:none) and (pointer:coarse){#joyBase,#dashBtn{display:flex}#tip{display:none}}
 @media (max-width:900px){canvas{border-radius:0;border-left:0;border-right:0}}
-</style><style id="v36-visual-overhaul">html,body{background:radial-gradient(circle at 50% 18%,#11182c 0%,#050711 45%,#020308 100%)}canvas{border:1px solid #59627f!important;border-radius:10px;box-shadow:0 0 0 1px #101528,0 20px 90px #000,0 0 70px #6d5cff22!important}#tip{backdrop-filter:blur(10px);box-shadow:0 8px 30px #0009;letter-spacing:.04em}</style></head><body><script>addEventListener('keydown',e=>{const t=e.target;if(t&&t.tagName==='INPUT'&&e.key!=='Escape'){e.stopImmediatePropagation();if(t.id==='hdin'&&window.HDKEY)HDKEY(e)}},true)</script>
+</style><style id="v36-visual-overhaul">html,body{background:radial-gradient(circle at 50% 18%,#11182c 0%,#050711 45%,#020308 100%)}canvas{border:1px solid #59627f!important;border-radius:10px;box-shadow:0 0 0 1px #101528,0 20px 90px #000,0 0 70px #6d5cff22!important}#tip{backdrop-filter:blur(10px);box-shadow:0 8px 30px #0009;letter-spacing:.04em}</style></head><body><script>addEventListener('keydown',e=>{const d=document.getElementById('ctl'),open=d&&d.style.display==='block';
+if(window.CTL&&(['Backquote','F2','IntlBackslash','Insert'].includes(e.code)||['§','²','`','~'].includes(e.key)||(open&&e.key==='Escape'))){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)CTL()}
+else if(d&&d.contains(e.target))e.stopImmediatePropagation()},true);</script>
+<script>addEventListener('keydown',e=>{const t=e.target;if(t&&t.tagName==='INPUT'&&e.key!=='Escape'){e.stopImmediatePropagation();if(t.id==='hdin'&&window.HDKEY)HDKEY(e)}},true)</script>
 <canvas id="game" width="1280" height="760"></canvas><div id="tip">WASD / ARROWS MOVE • SPACE DASH • P PAUSE • F3 DEBUG • GUIDE = FIELD MANUAL</div>
 <div id="joyBase"><div id="joyKnob"></div></div>
 <div id="dashBtn">DASH</div>
@@ -3220,7 +3223,6 @@ function V134Arsenal(){
     try{drawWeaponIcon(chosen.model,chosen.accent||acc,1.65,chosen.rarity,1035,500,-.15,chosen.id)}catch(e){}
     V80Text(`BLUEPRINT ID  ${String(chosen.id).padStart(3,'0')}`,1035,615,7,'#71809a','center',700);
   }
-  V80Text('CLICK A BLUEPRINT TO INSPECT  •  ← / → PAGE',733,655,8,'#6f7e9a','center',700);
 }
 
 
@@ -7096,7 +7098,7 @@ G.push({id:'drone',name:'DRONE DEFENCE',icon:'🛡',col:'#4dff9c',how:['Protect 
    h.V80Wrap(s[2],cx2+8,cy2+44,66,7.5,'#b9c4e4',10,3)});
   /* ---------- status bar ---------- */
   x.fillStyle='rgba(6,8,22,.9)';x.fillRect(0,704,W,56);x.strokeStyle='#2b3566';x.lineWidth=1;x.beginPath();x.moveTo(0,704);x.lineTo(W,704);x.stroke();
-  drawText('SPUDNIK PROTOCOL  V198',36,738,9,'#8fa0c8','left');drawText('STATUS: ONLINE',250,738,9,'#7dffb0','left');
+  drawText('SPUDNIK PROTOCOL  V199',36,738,9,'#8fa0c8','left');drawText('STATUS: ONLINE',250,738,9,'#7dffb0','left');
   drawText('WEAPONS  '+(typeof WEAPONS!=='undefined'?WEAPONS.length:0),500,738,9,'#c8d4ee','left');drawText('PILOTS  '+SKINS.length,640,738,9,'#c8d4ee','left');drawText('BOSSES  100  +  2 ETERNAL',770,738,9,'#ffd35a','left');drawText('1,000 WAVES',1000,738,9,'#c8d4ee','left');
  };
 
@@ -7806,7 +7808,7 @@ drawWeaponIcon=function(model,accent,scale,rarity,ax,ay,angle,wid){
   for(let k=0;k<=n*2;k++){const a=a0+k*Math.PI/n,q=r*(k%2?(i%3===0?1.15:1.35):1.5);k?x.lineTo(cx+Math.cos(a)*q,cy+Math.sin(a)*q):x.moveTo(cx+Math.cos(a)*q,cy+Math.sin(a)*q)}x.stroke();
   for(let k=0;k<1+Math.floor(i/6);k++){const a=-a0*2+k*TAU/(1+Math.floor(i/6));x.beginPath();x.arc(cx+Math.cos(a)*r*1.15,cy+Math.sin(a)*r*1.15,Math.max(1.5,r*.11),0,TAU);x.fill()}
   x.restore()};
- const dr=draw;draw=function(){dr();if(phase==='HOME')drawText('V198',W-30,H-12,13,'#ffd34d','right','900')};
+ const dr=draw;draw=function(){dr();if(phase==='HOME')drawText('V199',W-30,H-12,13,'#ffd34d','right','900')};
 })();</script>
 <script>/* V159: ten distinct boss bodies, compact size, focused full-screen boss arena */
 (function(){const TAU=Math.PI*2,O='#05030a';
@@ -7904,6 +7906,7 @@ drawWeaponIcon=function(model,accent,scale,rarity,ax,ay,angle,wid){
   x.globalAlpha=1;for(const q of fx){x.strokeStyle='#d10f22';x.lineWidth=q.s;x.lineCap='round';x.beginPath();x.moveTo(q.x,q.y);x.lineTo(q.x-q.vx*.035,q.y-q.vy*.035);x.stroke()}
   if(p.hp<stats.maxHp*.3){const g=x.createRadialGradient(640,400,250,640,400,760);g.addColorStop(0,'transparent');g.addColorStop(1,'rgba(160,0,15,.65)');x.fillStyle=g;x.fillRect(0,0,1280,760)}window.CAM&&CAM.end();x.restore()};
 })();</script>
+
 <script>/* V164: chimera fusion, Rage Trial, living relics, perfect dash, supply drops */
 (function(){const TAU=Math.PI*2,fight=()=>phase==='ACTIVE'||phase==='BOSS',$=(t,c)=>{const e=document.createElement(t);e.style.cssText=c;document.body.appendChild(e);return e};
  const say=(s,c)=>texts.push({x:p.x,y:p.y-60,text:s,life:1.6,color:c||'#ffd34d'});
@@ -8043,6 +8046,32 @@ drawWeaponIcon=function(model,accent,scale,rarity,ax,ay,angle,wid){
   if(fight()&&chaos)drawText('🎲 '+CH[chaos.k]+'  '+Math.ceil(chaos.l)+'s',640,150,19,'#ff5cf4','center','900');
   if(banner){drawText(banner.s,640,190,30,banner.c,'center','900')}x.restore()};
 })();</script>
+<script>/* ADMIN (personal copy only): press ` to open */
+(function(){let god=false,one=false,freeze=false,speed=1;const d=document.createElement('div');
+ d.style.cssText='position:fixed;top:10px;right:10px;bottom:10px;width:300px;overflow:auto;z-index:9999;display:none;background:#0b0f1cf2;border:2px solid #ffd34d;border-radius:12px;padding:12px;color:#fff;font:13px sans-serif';d.id='adm';document.body.appendChild(d);document.head.insertAdjacentHTML('beforeend',`<style>#adm{background:linear-gradient(160deg,#12051f,#05101c 60%,#1c0512)!important;border:2px solid transparent!important;box-shadow:0 0 0 2px #ff3bd4,0 0 30px #7b2cff;animation:adm 4s linear infinite;font-family:'Trebuchet MS'!important}@keyframes adm{50%{box-shadow:0 0 0 2px #2ce8ff,0 0 40px #ff3bd4}}#adm h4{color:#fff!important;background:linear-gradient(90deg,#ff3bd4,#7b2cff,transparent);padding:4px 8px;border-radius:6px;letter-spacing:2px}#adm button{background:#171033;color:#fff;border:1px solid #6f5cff;border-radius:7px;font-weight:700}#adm button:hover{background:#ff3bd4;transform:translateY(-1px)}#adm select{background:#0d0a1f;color:#fff;border:1px solid #2ce8ff;border-radius:7px;padding:5px}</style>`);
+ {const h=document.createElement('div');h.textContent='⚡ SPUDNIK OVERLORD ⚡  (game paused)';h.style.cssText='font:900 15px sans-serif;text-align:center;color:#2ce8ff';d.appendChild(h)}
+ for(const n of['pointerdown','mousedown','click','keydown'])d.addEventListener(n,e=>e.stopPropagation());
+ const head=s=>{const h=document.createElement('h4');h.textContent=s;h.style.cssText='margin:10px 0 4px;color:#ffd34d';d.appendChild(h)};
+ const btn=(s,f)=>{const b=document.createElement('button');b.textContent=s;b.style.cssText='margin:2px;padding:5px 8px;cursor:pointer';b.onclick=()=>{b.blur();f(b)};d.appendChild(b);return b};
+ const pick=list=>{const s=document.createElement('select');s.style.cssText='width:100%;margin:2px';s.innerHTML=list.map(([v,n])=>'<option value="'+v+'">'+n+'</option>').join('');d.appendChild(s);return s};
+ const run=()=>{if(phase==='HOME'||phase==='PICKSTART'||phase==='DEAD'||!equipped.length)newRun(0);window.SPUDNIK_PREFS.mgOff=true};
+ const tog=(s,get,set)=>btn(s+': off',b=>{set(!get());b.textContent=s+': '+(get()?'ON':'off')});
+ head('Travel');const fl=pick(Array.from({length:100},(_,i)=>[i+1,'Floor '+(i+1)+' - '+bossDef(i+1).name]));
+ const go=w=>{run();SPUDNIK_VAULT.exit();level=+fl.value;wave=w;enemies.length=0;shots.length=0;telegraphs.length=0;boss=null;p.hp=stats.maxHp;w===10?beginBoss():startWave()};
+ btn('Go to floor',()=>go(1));btn('Fight its boss',()=>go(10));btn('Play its cutscene',()=>{d.style.display='none';SPUDNIK_CINE(+fl.value)});
+ btn('Fight merged boss',()=>{if(SPUDNIK_VAULT.on){d.style.display='none';SPUDNIK_VAULT.jump(9);return}run();level=4;wave=5;enemies.length=0;boss=null;window.__FUSE_PENDING=true;beginBoss()});btn('Enter Sunken Vault',()=>{d.style.display='none';SPUDNIK_TRIAL()});for(let i=0;i<4;i++)btn(['Voidfang','Sunmaul','Tidecaller','Graveharp'][i],()=>{run();SPUDNIK_VAULTGIVE(i)});
+ head('Cheats');tog('God',()=>god,v=>god=v);tog('One hit',()=>one,v=>one=v);tog('Freeze foes',()=>freeze,v=>freeze=v);
+ btn('Speed x1',b=>{speed=speed===1?2:speed===2?.5:1;b.textContent='Speed x'+speed});
+ btn('Kill all',()=>{for(const e of enemies)e.hp=0;if(boss)boss.hp=0});btn('Full heal',()=>p.hp=stats.maxHp);btn('+5000 energy',()=>gold+=5000);btn('+100 shards',()=>shards+=100);btn('Damage +100%',()=>stats.damage+=1);btn('Supply drop',()=>SPUDNIK_DROP());
+ head('Weapons');const ws=pick(WEAPONS.slice().sort((a,b)=>(b.rarity==='Mythic')-(a.rarity==='Mythic')||(b.rarity==='Legendary')-(a.rarity==='Legendary')).map(w=>[w.id,w.rarity+' - '+(w.displayName||w.name)]));
+ const give=id=>{run();if(equipped.length>=6)equipped.shift();equipped.push({wid:+id,timer:.2,anim:0,aimAngle:0,level:5})};
+ btn('Give',()=>give(ws.value));btn('6 Mythics',()=>{run();const m=WEAPONS.filter(w=>w.rarity==='Mythic');equipped.length=0;for(let i=0;i<6;i++)give(m[i%m.length].id)});btn('Remove all',()=>equipped.length=0);
+ head('Relics');const rs=pick(ITEMS.map((t,i)=>[i,t.rarity+' - '+t.name]).filter(([i])=>ITEMS[i].type!=='structure'));
+ const relic=i=>{run();const it=ITEMS[i];for(const[k,v]of Object.entries(it.effects))stats[k]+=k==='damage'?v/100:v;SPUDNIK_OWN(it)};
+ btn('Give relic',()=>relic(+rs.value));btn('One of each power',()=>{for(let i=0;i<6;i++)relic(i)});
+ addEventListener('keydown',e=>{if(e.code==='Backquote'){d.style.display=d.style.display==='none'?'block':'none';e.stopImmediatePropagation();e.preventDefault()}},true);
+ const up=update;update=function(dt){if(d.style.display!=='none')return;const at=freeze?enemies.map(e=>[e,e.x,e.y]):[];if(god)p.inv=1;if(one){for(const e of enemies)e.hp=Math.min(e.hp,1);if(boss)boss.hp=Math.min(boss.hp,1)}up(dt*speed);for(const[e,a,b]of at){e.x=a;e.y=b}if(freeze)shots.length=0;if(god){p.hp=stats.maxHp;if(phase==='DEAD')phase=boss?'BOSS':'ACTIVE'}};
+})();</script>
 <script>/* V166: pet, turrets, meteors, blood altar, nemesis, killstreaks */
 (function(){const TAU=Math.PI*2,fight=()=>phase==='ACTIVE'||phase==='BOSS',cine=()=>window.SPUDNIK_CINEMA&&SPUDNIK_CINEMA();
  let tur=null,tcd=0,met=[],mt=55,altar=null,at=35,nem=null,nt=20,pet={x:640,y:400,cd:0,xp:0},streak=0,st=0,msg=null,dead=false,killer='';
@@ -8081,6 +8110,24 @@ drawWeaponIcon=function(model,accent,scale,rarity,ax,ay,angle,wid){
   for(const e of enemies)if(e.nem)drawText('☠ '+e.nem,e.x,e.y-(e.r||30)-18,14,'#ff3b5c','center','900');
   window.CAM&&CAM.end();drawText(tcd<=0?'T: TURRET READY':'TURRET '+Math.ceil(tcd)+'s',180,672,13,tcd<=0?'#7fe8ff':'#889','center','900');
   if(msg)drawText(msg.s,640,230,24,msg.c,'center','900');x.restore()};
+})();</script>
+<script>/* V166 admin: tabs, live readout, close button */
+(function(){const d=document.getElementById('adm');if(!d)return;const hide=()=>{d.style.display='none';document.activeElement&&document.activeElement.blur()};
+ const head=s=>{const h=document.createElement('h4');h.textContent=s;d.appendChild(h)},btn=(s,f)=>{const b=document.createElement('button');b.textContent=s;b.style.cssText='margin:2px;padding:6px 9px;cursor:pointer';b.onclick=()=>{b.blur();f()};d.appendChild(b)};
+ const inRun=f=>()=>{if(!['ACTIVE','BOSS'].includes(phase)){alertLine('Start a fight first');return}hide();f()};
+ head('Vault');btn('Enter vault',()=>{hide();SPUDNIK_TRIAL()});for(let i=0;i<10;i++)btn('Chamber '+(i+1)+(i%2?' ☠':''),()=>{hide();SPUDNIK_VAULT.jump(i)});btn('Leave vault',()=>SPUDNIK_VAULT.exit());
+ head('Events');btn('Meteors',inRun(()=>SPUDNIK_EV2.meteors()));btn('Blood altar',inRun(()=>SPUDNIK_EV2.altar()));btn('Nemesis',inRun(()=>SPUDNIK_EV2.nemesis()));btn('Turret',inRun(()=>SPUDNIK_EV2.turret()));btn('Level up pet',()=>SPUDNIK_EV2.petUp());btn('Golden spud',inRun(()=>SPUDNIK_EV.spud()));btn('Chaos dice',inRun(()=>SPUDNIK_EV.chaos()));btn('Charge Spudzilla',()=>SPUDNIK_EV.zilla());
+ head('Tuning');for(const[k,l,min,max]of[['maxHp','Max HP',50,5000],['damage','Damage x',.5,20],['speed','Move speed',100,600]]){const t=document.createElement('div'),r=document.createElement('input');r.type='range';r.min=min;r.max=max;r.step=k==='damage'?.5:10;r.style.width='100%';t.textContent=l;r.oninput=()=>{stats[k]=+r.value;t.textContent=l+': '+r.value;if(k==='maxHp')p.hp=+r.value};d.append(t,r)}
+ btn('Max workshop',()=>SPUDNIK_MAXUP());btn('Open workshop',()=>{hide();SPUDNIK_MENU('w')});btn('Field guide',()=>{hide();SPUDNIK_MENU('g')});btn('Reset Last Stand',()=>SPUDNIK_STAND());
+ for(const sel of d.querySelectorAll('select')){const q=document.createElement('input'),full=[...sel.options];q.placeholder='🔍 search';q.style.cssText='width:100%;box-sizing:border-box;margin:2px;padding:5px;background:#0d0a1f;color:#fff;border:1px solid #6f5cff;border-radius:6px';q.oninput=()=>sel.replaceChildren(...full.filter(o=>o.text.toLowerCase().includes(q.value.toLowerCase())));sel.before(q)}
+ const groups=[];for(const n of[...d.children]){if(n.tagName==='H4'){const g=document.createElement('div');g.dataset.n=n.textContent;groups.push(g);n.replaceWith(g)}else if(groups.length)groups[groups.length-1].appendChild(n)}
+ const top=document.createElement('div'),info=document.createElement('div'),tabs=document.createElement('div');info.style.cssText='font:700 12px monospace;color:#8dff9c;margin:6px 0';top.append(tabs,info);d.insertBefore(top,groups[0]);
+ const x_=document.createElement('button');x_.textContent='✕ CLOSE (` or Esc)';x_.style.cssText='width:100%;padding:6px;margin-bottom:4px';x_.onclick=hide;d.prepend(x_);
+ let note='';function alertLine(s){note=s;setTimeout(()=>note='',2000)}
+ const show=i=>{groups.forEach((g,k)=>g.style.display=k===i?'block':'none');[...tabs.children].forEach((b,k)=>b.style.outline=k===i?'2px solid #2ce8ff':'none')};
+ groups.forEach((g,i)=>{const b=document.createElement('button');b.textContent=g.dataset.n;b.style.cssText='margin:2px;padding:5px 7px';b.onclick=()=>{b.blur();show(i)};tabs.appendChild(b)});show(0);
+ setInterval(()=>{if(d.style.display!=='none')info.textContent=note||(phase+'  floor '+level+'  HP '+Math.round(p&&p.hp||0)+'/'+Math.round(stats.maxHp||0)+'  dmg '+Math.round((stats.damage||0)*100)+'%  energy '+gold)},200);
+ addEventListener('keydown',e=>{if(d.style.display!=='none'&&(e.code==='Escape'||e.code==='IntlBackslash'||e.key==='`'||e.key==='~')&&e.code!=='Backquote'){hide();e.stopImmediatePropagation();e.preventDefault()}},true);
 })();</script>
 <script>/* V167: safety, workshop upgrades, field guide, last stand, run report */
 (function(){const P=CanvasRenderingContext2D.prototype;const a0=P.arc,e0=P.ellipse;P.arc=function(a,b,r,...z){return a0.call(this,a,b,Math.max(0,r)||0,...z)};P.ellipse=function(a,b,r,s,...z){return e0.call(this,a,b,Math.max(0,r)||0,Math.max(0,s)||0,...z)};
@@ -8155,6 +8202,12 @@ drawWeaponIcon=function(model,accent,scale,rarity,ax,ay,angle,wid){
  const up=update;update=function(dt){const n=(window.SPUDNIK_FROST||0),fr=n&&(phase==='ACTIVE'||phase==='BOSS')&&!paused?enemies.map(e=>[e,e.x,e.y]):[];up(dt);for(const[e,a,b]of fr)if(Math.hypot(e.x-p.x,e.y-p.y)<150+n*30){e.x=a+(e.x-a)*.45;e.y=b+(e.y-b)*.45}};
  const dr=draw;draw=function(){dr();const n=window.SPUDNIK_FROST||0;if(n&&!paused&&(phase==='ACTIVE'||phase==='BOSS')){x.save();x.strokeStyle='#bfe0ff55';x.lineWidth=3;x.setLineDash([4,10]);x.beginPath();x.arc(p.x,p.y,150+n*30,0,TAU);x.stroke();x.restore()}};
 })();</script>
+<script>/* V168 admin: quick bar and drag to move */
+(function(){const d=document.getElementById('adm');if(!d)return;const find=s=>[...d.querySelectorAll('button')].find(b=>b.textContent.startsWith(s));
+ const bar=document.createElement('div');bar.style.cssText='position:sticky;top:-12px;background:#12051f;padding:4px 0;z-index:2;border-bottom:1px solid #6f5cff';
+ for(const[l,f]of[['🛡 God',()=>find('God').click()],['💀 Kill',()=>find('Kill all').click()],['❤ Heal',()=>find('Full heal').click()],['⏭ Floor',()=>{level++;const s=d.querySelector('select');s.value=level;find('Go to floor').click()}],['⏭ Chamber',()=>{d.style.display='none';SPUDNIK_VAULT.jump(Math.min(9,(window.__ch=((window.__ch??-1)+1)%10)))}],['⇔ Side',()=>{const left=d.style.left==='10px';d.style.left=left?'auto':'10px';d.style.right=left?'10px':'auto'}]]){const b=document.createElement('button');b.textContent=l;b.style.cssText='margin:2px;padding:5px 7px';b.onclick=()=>{b.blur();f()};bar.appendChild(b)}
+ d.children[0].after(bar);d.style.width='340px'})();
+</script>
 <script>/* V169: alien war-drones, two-god story, Rage Trial returns, admin story controls */
 (function(){const TAU=Math.PI*2,fight=()=>phase==='ACTIVE'||phase==='BOSS';
  drawEnemy=function(e){const r=(e.r||16)*1.15,c=(e.def&&e.def.color)||'#ff4d6d',nm=String((e.def&&e.def.name)||''),k=[...nm].reduce((a,q)=>a+q.charCodeAt(0),0)%4,a=Math.atan2(p.y-e.y,p.x-e.x),t=performance.now()/1000;
@@ -8334,6 +8387,30 @@ if(t.dataset.b)m.badge=t.dataset.b;if(a==='ren'){const n=d.querySelector('#ren')
 if(a==='save'){flush();const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([btoa(unescape(encodeURIComponent(JSON.stringify({spudnik:1,name:m.name,data:ensureP().list[Q.current].data}))))],{type:'text/plain'}));l.download='spudnik_'+m.name.replace(/\W+/g,'_')+'.txt';l.click();return}
 writeP(Q);openAcc()}
 });
+})();
+</script>
+<script>/* V174 admin: command bar */
+(function(){
+const bar=document.createElement('div');bar.style.cssText='position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:2147483647;display:none;width:min(560px,94vw);background:#15171cf5;border-radius:10px;padding:8px;font:14px system-ui;color:#eee;box-shadow:0 8px 30px #000';
+bar.innerHTML='<input id="hdin" autocomplete="off" placeholder=";cmds to see everything   (join with |)" style="width:100%;box-sizing:border-box;padding:10px;background:#23262e;color:#fff;border:0;border-radius:7px;font:15px monospace"><div id="hdout" style="white-space:pre-wrap;max-height:50vh;overflow:auto;margin-top:6px"></div>';document.body.appendChild(bar);
+const i=bar.querySelector('#hdin'),o=bar.querySelector('#hdout'),hist=[],logs=[];let hi=0,god=false,frozen=null,was=false;
+const wipe=()=>{for(const e of enemies.slice())applyDamage(e,1e9)};
+const C={cmds:['list commands',()=>Object.entries(C).map(([k,v])=>';'+k+'  -  '+v[0]).join('\n')],
+god:['take no damage',()=>{god=true}],ungod:['damage back on',()=>{god=false;p.inv=0}],heal:['full health',()=>{p.hp=stats.maxHp}],
+credits:['add credits: ;credits 500',n=>{gold+=+n||500}],shards:['add shards: ;shards 50',n=>{shards+=+n||50}],
+kill:['wipe all enemies',wipe],bosskill:['defeat the boss',()=>{if(boss)applyDamage(boss,1e12)}],freeze:['stop enemies moving',()=>{frozen=new Map()}],thaw:['enemies move again',()=>{frozen=null}],
+speed:['game speed: ;speed 0.5 to 3',n=>{ECLIPSE.slow=Math.max(.2,Math.min(3,+n||1))}],
+zilla:['charge Spudzilla (then press R)',()=>SPUDNIK_EV.zilla()],nova:['charge nova',()=>{ECLIPSE.charge=100}],eclipse:['toggle eclipse',()=>{ECLIPSE.dark=!ECLIPSE.dark}],core:['expose boss core',()=>{ECLIPSE.ct=0}],
+turret:['drop a turret',()=>SPUDNIK_EV2.turret()],meteors:['meteor shower',()=>SPUDNIK_EV2.meteors()],nemesis:['summon nemesis',()=>SPUDNIK_EV2.nemesis()],pet:['level up Tater Tot',()=>SPUDNIK_EV2.petUp()],
+run:['start a new run',()=>newRun(0)],rage:['rage trial stage: ;rage 4',n=>SPUDNIK_RAGE(+n||0)],vault:['vault chamber: ;vault 5',n=>SPUDNIK_VAULT.jump(Math.max(0,Math.min(9,(+n||1)-1)))],
+status:['show game state',()=>`floor ${level}, wave ${wave}, ${phase}\nHP ${Math.round(p.hp)}, enemies ${enemies.length}, kills ${kills}\ncredits ${gold}, shards ${shards}`],
+logs:['what you have run',()=>logs.join('\n')||'nothing yet'],panel:['open the old button panel',()=>{const a=document.getElementById('adm');if(a)a.style.display='block'}]};
+window.HDRUN=line=>line.split('|').map(s=>{const[n,a]=s.trim().replace(/^;/,'').split(/\s+/),c=C[(n||'').toLowerCase()];if(!c)return 'Unknown command: '+n+'. Try ;cmds';try{const r=c[1](a);logs.push(new Date().toLocaleTimeString()+'  ;'+s.trim().replace(/^;/,''));return typeof r==='string'?r:'Done: '+n}catch(e){return n+' only works during a run'}}).join('\n');
+const open=()=>{was=(phase==='ACTIVE'||phase==='BOSS')&&!paused;if(was)paused=true;bar.style.display='block';i.value=';';o.textContent='';i.focus()},close=()=>{bar.style.display='none';i.blur();if(was)paused=false};
+window.HDKEY=e=>{if(e.key==='Enter'){const v=i.value;hist.push(v);hi=hist.length;if(was)paused=false;o.textContent=HDRUN(v);if(was)paused=true;i.value=';'}else if(e.key==='ArrowUp'){e.preventDefault();i.value=hist[hi=Math.max(0,hi-1)]||';'}else if(e.key==='Tab'){e.preventDefault();const m=Object.keys(C).find(k=>(';'+k).startsWith(i.value));if(m)i.value=';'+m+' '}};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&bar.style.display==='block'){e.stopImmediatePropagation();close()}else if(e.key===';'&&bar.style.display==='none'){e.preventDefault();open()}},true);
+const b=document.createElement('button');b.textContent='; Commands';b.style.cssText='position:fixed;left:8px;top:8px;z-index:70;padding:6px 10px;background:#15171c;color:#fff;border:0;border-radius:7px;cursor:pointer';b.onclick=()=>{b.blur();open()};document.body.appendChild(b);
+setInterval(()=>{if(god&&p)p.inv=Math.max(p.inv||0,1);if(frozen)for(const e of enemies){const q=frozen.get(e);if(q){e.x=q[0];e.y=q[1]}else frozen.set(e,[e.x,e.y])}},16);
 })();
 </script>
 <style>#tip{display:none!important}
@@ -8680,6 +8757,22 @@ const d=document.createElement('div');d.innerHTML='<div style="display:flex;gap:
 card.insertBefore(d,card.children[1]);const c=d.querySelector('canvas').getContext('2d');c.translate(60,66);SPUD_FOE(c,[...(card.textContent.slice(0,40))].reduce((a,k)=>a+k.charCodeAt(0),0)%240,36,1,0)});
 })();
 </script>
+<script>/* V181 admin: the Admin Book */
+(function(){
+const bk=document.createElement('div');bk.className='sheet';bk.style.cssText='display:none;position:fixed;z-index:2147483646;left:50%;top:50%;transform:translate(-50%,-50%);width:min(720px,94vw);height:min(560px,88vh);overflow:auto';document.body.appendChild(bk);
+let tab='Home',q='',was=false;const el=(t,txt,f,css)=>{const e=document.createElement(t);if(txt)e.textContent=txt;if(f)e.onclick=f;if(css)e.style.cssText=css;return e},say=m=>{const s=bk.querySelector('#say');if(s)s.textContent=m},run=c=>say(HDRUN(c));
+const TABS={Home:b=>{b.append(el('p','Floor '+level+' · wave '+wave+' · HP '+Math.round(p.hp)+' · credits '+gold+' · shards '+shards));
+for(const[h,list]of[['You',[['Heal','heal'],['God mode on','god'],['God mode off','ungod'],['Charge Spudzilla','zilla'],['Charge nova','nova']]],['Enemies',[['Clear all','kill'],['Freeze','freeze'],['Unfreeze','thaw'],['Beat the boss','bosskill']]],['Game',[['Start a run','run'],['Half speed','speed .5'],['Normal','speed 1'],['Double','speed 2'],['Rage trial','rage'],['Vault room 1','vault 1']]],['Money',[['+500 credits','credits 500'],['+50 shards','shards 50']]]]){b.append(el('h3',h,null,'margin:8px 0 2px'));for(const[l,c]of list)b.append(el('button',l,()=>run(c)))}},
+Weapons:b=>{const i=el('input');i.placeholder='search by name or rarity';i.value=q;const grid=el('div',null,null,'display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px');const fill=()=>{grid.textContent='';for(const w of WEAPONS.filter(w=>(w.name+' '+w.rarity).toLowerCase().includes(q.toLowerCase())).slice(0,48)){const c=el('button',null,()=>run('give '+w.name)),im=el('img',null,null,'width:100%;display:block');im.src=SPUDNIK_ART(w.id).toDataURL();c.append(im,w.name,el('small',' '+w.rarity));grid.append(c)}};i.oninput=()=>{q=i.value;fill()};fill();b.append(i,grid)},
+Commands:b=>{for(const line of HDRUN('cmds').split('\n'))b.append(el('div',line,()=>run(line.split(' ')[0].slice(1)),'cursor:pointer;padding:3px 0'))},
+Log:b=>b.append(el('pre',HDRUN('logs'))),'Old panel':b=>b.append(el('button','Open the old button panel',()=>{close();const a=document.getElementById('adm');if(a)a.style.display='block'}))};
+function paint(){bk.textContent='';const head=el('div');head.append(el('b','The Admin Book   ',null,'font-size:22px'));for(const k in TABS)head.append(el('button',(k===tab?'● ':'')+k,()=>{tab=k;paint()}));head.append(el('button','Close',close));const body=el('div');bk.append(head,el('div','',null,'min-height:20px;font-weight:700'),body);bk.children[1].id='say';try{TABS[tab](body)}catch(e){body.textContent='Start a run first.'}}
+function open(){was=(phase==='ACTIVE'||phase==='BOSS')&&!paused;if(was)paused=true;bk.style.display='block';paint()}function close(){bk.style.display='none';if(was)paused=false}
+const b=el('button','Admin Book',open,'position:fixed;left:8px;bottom:46px;z-index:70');b.className='chip';document.body.append(b);
+addEventListener('keydown',e=>{if(e.key==='`'){e.preventDefault();e.stopImmediatePropagation();bk.style.display==='none'?open():close()}else if(e.key==='Escape'&&bk.style.display!=='none'){e.stopImmediatePropagation();close()}},true);
+window.ADMINBOOK=open;
+})();
+</script>
 <script>/* V182: big scrolling arena, painted deck, grounded creature art */
 (function(){
 const TAU=Math.PI*2,Z=.9,cl=(v,a,b)=>Math.max(a,Math.min(b,v)),live=()=>phase==='ACTIVE'||phase==='BOSS';
@@ -8935,6 +9028,12 @@ g.restore()}
 x.drawImage=function(im,...a){if(im instanceof HTMLCanvasElement&&!im.dyn&&!done.has(im)&&(im.width===220&&im.height===120||im.width===128&&im.height===128))try{upg(im)}catch(e){}return di.call(this,im,...a)};
 })();
 </script>
+<script>/* V186 admin opener: extra keys plus a button */
+(()=>{const go=()=>dispatchEvent(new KeyboardEvent('keydown',{code:'Backquote'}));
+addEventListener('keydown',e=>{if(e.isTrusted&&!e.repeat&&e.code!=='Backquote'&&(['F2','Insert','IntlBackslash'].includes(e.code)||['§','²','`','~'].includes(e.key))){e.preventDefault();go()}},true);
+const b=document.createElement('button');b.textContent='⚡ ADMIN (F2)';b.style.cssText='position:fixed;left:8px;bottom:8px;z-index:2147483647;padding:8px 12px;background:#12051f;color:#ffd34d;border:2px solid #ffd34d;border-radius:8px;font:700 13px sans-serif;cursor:pointer';
+for(const n of['pointerdown','mousedown'])b.addEventListener(n,e=>{e.stopPropagation();e.preventDefault()});b.onclick=e=>{e.stopPropagation();go()};document.body.appendChild(b)})();
+</script>
 <script>/* V187: living elements on enemies, bosses, weapons, relics */
 (()=>{
 const T=Math.PI*2,S=Math.sin,C=Math.cos,now=()=>performance.now()/1000,COL=['#ff7a1a','#8fe8ff','#b9a2ff','#8dff4a','#e04aff'];
@@ -8950,6 +9049,38 @@ const de=drawEnemy;drawEnemy=function(e){de(e);if(e){const d=e.def||{};aura(e.x,
 const db=drawBossVisual;drawBossVisual=function(q){db(q);if(!q)return;const r=q.r||56,k=hs((q.def||{}).name)%5,hurt=q.hp<(q.maxHp||q.max||0)/2;aura(q.x,q.y,r*1.5,k,18);if(hurt){aura(q.x,q.y,r*1.8,2,12);aura(q.x,q.y,r*1.2,0,14)}};
 const ID=new WeakMap();let next=0;const di=x.drawImage;
 x.drawImage=function(im,...a){const out=di.call(this,im,...a);if(a.length===4&&im instanceof HTMLCanvasElement&&!im.dyn&&(im.width===220&&im.height===120||im.width===128&&im.height===128)){let k=ID.get(im);if(k===undefined)ID.set(im,k=next++%5);aura(a[0]+a[2]/2,a[1]+a[3]/2,a[3]*.32,k,5)}return out};
+})();
+</script>
+<script>/* V187 control room (admin copy only) */
+(()=>{
+const st={hold:0,step:0,god:0,one:0,frz:0,spd:1,mode:'off'},d=document.createElement('div');d.id='ctl';
+const el=(t,o,par=d)=>par.appendChild(Object.assign(document.createElement(t),o));
+el('style',{textContent:'#ctl{position:fixed;top:8px;right:8px;bottom:8px;width:330px;overflow:auto;z-index:2147483647;display:none;background:#0b0f1cf5;border:2px solid #2ce8ff;border-radius:12px;padding:10px;color:#e8eeff;font:13px system-ui}#ctl h4{margin:12px 0 4px;color:#ffd34d}#ctl button{margin:2px;padding:5px 9px;cursor:pointer}#ctl .on{background:#7dffb0}#ctl select{width:100%;margin:2px 0}#ctl input{width:80px}#ctl label{display:flex;justify-content:space-between}'},document.head);
+el('b',{textContent:'⚡ CONTROL ROOM — ` F2 § open/close, Esc closes'});const info=el('div',{}),msg=el('div',{});
+const say=s=>msg.textContent=s,fight=()=>['ACTIVE','BOSS'].includes(phase),run=()=>{if(['HOME','PICKSTART','DEAD'].includes(phase)||!equipped.length)newRun(0);if(window.SPUDNIK_PREFS)SPUDNIK_PREFS.mgOff=true};
+const sec=s=>el('h4',{textContent:s}),btn=(s,f)=>el('button',{textContent:s,onclick:ev=>{ev.target.blur();say('');try{f(ev.target)}catch(e){say('⚠ '+e.message)}}});
+const tog=(s,k)=>btn(s,b=>{st[k]^=1;b.classList.toggle('on',!!st[k])}),sel=l=>{const s=el('select',{});for(const[v,n]of l)el('option',{value:v,textContent:n},s);return s};
+sec('Time');tog('Pause world','hold');btn('Step',()=>st.step=1);for(const n of[.25,.5,1,2,4])btn(n+'x',()=>st.spd=n);
+sec('Powers');tog('God','god');tog('One hit','one');tog('Freeze foes','frz');btn('Full heal',()=>p.hp=stats.maxHp);btn('+5000 energy',()=>gold+=5000);btn('+100 shards',()=>shards+=100);
+sec('Mouse (click the arena)');const modes=['off','spawn','elite','zap','teleport'].map(m=>btn(m,b=>{st.mode=m;modes.forEach(o=>o.classList.toggle('on',o===b))}));
+sec('World');const fl=sel(Array.from({length:100},(_,i)=>[i+1,'Floor '+(i+1)+' - '+bossDef(i+1).name]));
+const go=w=>{run();window.SPUDNIK_VAULT&&SPUDNIK_VAULT.exit();level=+fl.value;wave=w;enemies.length=shots.length=telegraphs.length=0;boss=null;p.hp=stats.maxHp;w===10?beginBoss():startWave()};
+btn('Start floor',()=>go(1));btn('Fight boss',()=>go(10));btn('Next wave',()=>nextWave());btn('Spawn 10',()=>{run();spawnBudget=Math.max(spawnBudget,999);for(let i=0;i<10;i++)spawnEnemy()});btn('Kill all',()=>{for(const e of enemies)e.hp=0;if(boss)boss.hp=0});btn('Clear bullets',()=>shots.length=telegraphs.length=0);
+sec('Weapon slots');const ws=sel(WEAPONS.map(w=>[w.id,w.rarity+' - '+(w.displayName||w.name)])),slot=sel([0,1,2,3,4,5].map(i=>[i,'Slot '+(i+1)])),lv=sel([1,2,3,4,5].map(i=>[i,'Level '+i]));lv.value=5;
+btn('Put in slot',()=>{run();equipped[Math.min(+slot.value,equipped.length)]={wid:+ws.value,timer:.2,anim:0,aimAngle:0,level:+lv.value}});btn('Remove slot',()=>equipped.splice(+slot.value,1));
+sec('Relics');const rs=sel(ITEMS.map((t,i)=>[i,t.rarity+' - '+t.name]).filter(([i])=>ITEMS[i].type!=='structure')),qty=el('input',{type:'number',value:1,min:1});
+btn('Give',()=>{run();const it=ITEMS[rs.value];for(let n=0;n<Math.min(99,+qty.value);n++){for(const[k,v]of Object.entries(it.effects))stats[k]+=k==='damage'?v/100:v;SPUDNIK_OWN(it)}});
+sec('Every stat (type a number, press Tab)');const box=el('div',{});
+const fill=()=>{box.textContent='';for(const k in stats)if(typeof stats[k]==='number'){const l=el('label',{textContent:k},box);el('input',{type:'number',step:'any',value:+stats[k].toFixed(3),onchange:e=>{if(e.target.value!=='')stats[k]=+e.target.value}},l)}};
+document.body.appendChild(d);for(const n of['pointerdown','mousedown','click'])d.addEventListener(n,e=>e.stopPropagation());
+window.CTL=()=>{const o=d.style.display==='block';d.style.display=o?'none':'block';const old=document.getElementById('adm');if(old)old.style.display='none';if(!o)fill()};
+setInterval(()=>{if(d.style.display==='block')info.textContent=`${phase} · floor ${level} wave ${wave} · ${enemies.length} foes · HP ${Math.ceil(p.hp)} · ${st.spd}x`},300);
+addEventListener('pointerdown',e=>{if(st.mode==='off'||e.target!==x.canvas)return;e.preventDefault();e.stopImmediatePropagation();if(!fight())return say('Start a floor first');
+const R=x.canvas.getBoundingClientRect(),c=window.CAM,z=c?c.sx(1)-c.sx(0):1,u=((e.clientX-R.left)*1280/R.width-(c?c.sx(0):0))/z,v=((e.clientY-R.top)*760/R.height-(c?c.sy(0):0))/z;
+if(st.mode==='teleport'){p.x=u;p.y=v}else if(st.mode==='zap'){for(const o of[...enemies,boss])if(o&&Math.hypot(o.x-u,o.y-v)<110)o.hp=0}else{const n=enemies.length,sb=spawnBudget;spawnBudget=999;spawnEnemy(st.mode==="elite");spawnBudget=sb;if(enemies.length>n){const m=enemies.at(-1);m.x=u;m.y=v}}},true);
+const up=update;update=function(dt){if(st.hold&&!st.step)return;st.step=0;if(st.god){p.inv=1;p.hp=stats.maxHp}
+if(st.one){for(const e of enemies)if(e.hp>1)e.hp=1;if(boss&&boss.hp>1)boss.hp=1}
+const f=st.frz?[...enemies,boss].filter(Boolean).map(o=>[o,o.x,o.y]):[];for(let i=0;i<Math.max(1,st.spd);i++)up(dt*Math.min(1,st.spd));for(const[o,u,v]of f){o.x=u;o.y=v}};
 })();
 </script>
 <script>/* V189: home reveal + animation polish. Enemy and boss spawn-in, ground shadows, player engine FX and dash streaks, Tater Tot mascot on the home status bar. */
@@ -9105,7 +9236,7 @@ window.V132Home=function(h){
   h.V80Wrap(st[2],cx2+38,cy2+42,210,8,'#b9c4e4',10,2);});
  /* status bar */
  x.fillStyle='rgba(6,8,22,.9)';x.fillRect(0,704,W,56);x.strokeStyle='#2b3566';x.lineWidth=1;x.beginPath();x.moveTo(0,704);x.lineTo(W,704);x.stroke();
- drawText('SPUDNIK PROTOCOL  V198',36,738,9,'#8fa0c8','left');
+ drawText('SPUDNIK PROTOCOL  V199',36,738,9,'#8fa0c8','left');
  drawText('STATUS: ONLINE',250,738,9,'#7dffb0','left');
  drawText('WEAPONS  '+(typeof WEAPONS!=='undefined'?WEAPONS.length:0),500,738,9,'#c8d4ee','left');
  drawText('PILOTS  '+SKINS.length,640,738,9,'#c8d4ee','left');
@@ -9191,7 +9322,7 @@ window.V132Home=function(h){
  drawText(String(gold||0),RX+290,426,34,'#ffd45f','left');
  /* status bar */
  x.fillStyle='rgba(6,8,22,.9)';x.fillRect(0,704,W,56);x.strokeStyle='#2b3566';x.lineWidth=1;x.beginPath();x.moveTo(0,704);x.lineTo(W,704);x.stroke();
- drawText('SPUDNIK PROTOCOL  V198',36,738,9,'#8fa0c8','left');
+ drawText('SPUDNIK PROTOCOL  V199',36,738,9,'#8fa0c8','left');
  drawText('STATUS: ONLINE',250,738,9,'#7dffb0','left');
  drawText('WEAPONS  '+(typeof WEAPONS!=='undefined'?WEAPONS.length:0),500,738,9,'#c8d4ee','left');
  drawText('PILOTS  '+SKINS.length,640,738,9,'#c8d4ee','left');
@@ -9346,17 +9477,16 @@ v38UniqueWeaponModel=function(w,scale=1,angle=0,showGlow=true){
  if(CUSTOM_MODELS.has(m)){V194CustomModel(m,w,scale,angle,showGlow);return}
  V194_V38OLD(w,scale,angle,showGlow);
 };
-const V194_ARTOLD=art;
-art=function(id){
- const w=WEAPONS.find(q=>q.id===id),m=w&&String(w.model||'').toLowerCase();
+const V194_WIOLD=drawWeaponIcon;
+drawWeaponIcon=function(model,accent,scale,rarity,ax,ay,angle,wid){
+ const w=WEAPONS.find(q=>q.id===wid),m=String((w&&w.model)||model||'').toLowerCase();
  if(w&&CUSTOM_MODELS.has(m)){
-  if(WC[id])return WC[id];
-  const cv=document.createElement('canvas');cv.width=220;cv.height=120;
-  const g=cv.getContext('2d');g.translate(110,60);g.scale(1.4,1.4);
-  V194CustomModel(m,w,1,0,true,g);
-  return WC[id]=cv;
+  x.save();x.translate(ax,ay);
+  V194CustomModel(m,w,scale||1,angle||0,true);
+  x.restore();
+  return;
  }
- return V194_ARTOLD(id);
+ V194_WIOLD(model,accent,scale,rarity,ax,ay,angle,wid);
 };
 function V194NoteShot(b){
  const t=Date.now()/1000;
@@ -9620,7 +9750,7 @@ setInterval(()=>{try{
  const show=phase==='HOME'&&menuTab==='play'&&innerWidth>innerHeight&&!DJ.on;
  djBtn.style.display=show?'block':'none';
  if(show){
-  Object.assign(djBtn.style,{left:r.left+250*k+'px',top:r.top+606*k+'px',width:200*k+'px',height:44*k+'px',lineHeight:44*k+'px',fontSize:13*k+'px'});
+  Object.assign(djBtn.style,{left:r.left+708*k+'px',top:r.top+560*k+'px',width:270*k+'px',height:48*k+'px',lineHeight:48*k+'px',fontSize:13*k+'px'});
   let best=0;try{best=localStorage.getItem('spudnik_dj_best')||0}catch(e){}
   djBtn.textContent='🎧 DJ NULLDECKS • BEST '+best;
  }
@@ -9785,7 +9915,7 @@ setInterval(()=>{try{
  const show=phase==='HOME'&&menuTab==='play'&&innerWidth>innerHeight&&!FSH.on;
  fshBtn.style.display=show?'block':'none';
  if(show){
-  Object.assign(fshBtn.style,{left:r.left+466*k+'px',top:r.top+606*k+'px',width:200*k+'px',height:44*k+'px',lineHeight:44*k+'px',fontSize:13*k+'px'});
+  Object.assign(fshBtn.style,{left:r.left+994*k+'px',top:r.top+560*k+'px',width:270*k+'px',height:48*k+'px',lineHeight:48*k+'px',fontSize:13*k+'px'});
   let best=0;try{best=localStorage.getItem('spudnik_fish_best')||0}catch(e){}
   fshBtn.textContent='🎣 NULL WATERS • BEST '+best;
  }
@@ -9793,4 +9923,5 @@ setInterval(()=>{try{
 window.SPUDNIK_V198={version:'V198 // NULL WATERS FISHING MINIGAME'};
 
 </script>
+<script>window.SPUDNIK_V199={version:'V199 // ARSENAL MODEL FIX + HOME CLEANUP'};</script>
 </body></html>
