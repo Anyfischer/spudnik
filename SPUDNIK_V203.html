@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>SPUDNIK V202 // COMMAND DECK RESTORE &amp; PILOT ARSENAL</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>SPUDNIK V203 // COMMAND DECK RESTORE &amp; PILOT ARSENAL</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#03040a;color:#e9ecff;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;touch-action:none;-webkit-user-select:none;user-select:none}body{display:grid;place-items:center}canvas{width:min(1280px,100vw,168.4vh);height:auto;aspect-ratio:1280/760;image-rendering:auto;display:block;background:#050711;border:1px solid #4d567c;border-radius:10px;box-shadow:0 0 0 1px #ffffff08,0 0 30px #8b2cff35,0 0 90px #ff1f3d22,0 20px 70px #000;cursor:crosshair;touch-action:none}#tip{position:fixed;left:10px;bottom:8px;background:#050711dd;border:1px solid #39ff1455;border-radius:8px;padding:7px 10px;font-size:12px;color:#aeb8d3}
 #joyBase{position:fixed;left:34px;bottom:34px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,#0d1226aa,#05060fcc);border:2px solid #39ff1455;display:none;touch-action:none;z-index:20}
@@ -871,48 +871,48 @@ function v38WeaponName(id){const a=V38_NAME_A[id%V38_NAME_A.length],b=V38_NAME_B
 function v38Seed(id){let n=(id+1)*0x9e3779b1>>>0;return function(){n^=n<<13;n^=n>>>17;n^=n<<5;return (n>>>0)/4294967296}}
 WEAPONS.forEach((w,i)=>{w.v38Name=v38WeaponName(i);w.v38Index=i;w.v38Blueprint=`BP-${String(i+1).padStart(3,'0')}`});
 function v38Accent(w){return w.accent||'#68dfff'}
-function v38UniqueWeaponModel(w,scale=1,angle=0,showGlow=true){
+function v38UniqueWeaponModel(w,scale=1,angle=0,showGlow=true,g){g=g||x;
  const id=w.id||0,r=v38Seed(id),a=v38Accent(w),t=Date.now();
  const dark=shadeColor(a,-105),mid=shadeColor(a,-72),light=shadeColor(a,18);
- x.save();x.rotate(angle);x.scale(scale*1.05,scale*1.05);x.lineJoin='round';x.lineCap='round';
- if(showGlow){x.shadowColor=a;x.shadowBlur=13+r()*12}else x.shadowBlur=0;
- x.fillStyle=dark;x.strokeStyle=a;x.lineWidth=1.8;
+ g.save();g.rotate(angle);g.scale(scale*1.05,scale*1.05);g.lineJoin='round';g.lineCap='round';
+ if(showGlow){g.shadowColor=a;g.shadowBlur=13+r()*12}else g.shadowBlur=0;
+ g.fillStyle=dark;g.strokeStyle=a;g.lineWidth=1.8;
  // Every ID gets a different physical blueprint: independent proportions, silhouette,
  // mount geometry, barrel/blade count, core placement, and asymmetry.
  const len=30+r()*42, h=5+r()*10, rear=-(12+r()*14), nose=len;
  const style=id%8;
- x.beginPath();
- if(style===0){x.moveTo(rear,-h);x.lineTo(len*.58,-h*.8);x.lineTo(nose,-h*.25);x.lineTo(nose,h*.25);x.lineTo(len*.58,h*.8);x.lineTo(rear,h);x.lineTo(rear-8,h*.45);x.lineTo(rear-8,-h*.45)}
- else if(style===1){x.moveTo(rear,-h*.65);x.lineTo(len*.35,-h*1.15);x.lineTo(nose,0);x.lineTo(len*.35,h*1.15);x.lineTo(rear,h*.65);x.lineTo(rear-5,0)}
- else if(style===2){x.moveTo(rear,-h);x.lineTo(len*.15,-h);x.lineTo(len*.45,-h*1.55);x.lineTo(nose,h*.2);x.lineTo(len*.45,h*1.55);x.lineTo(len*.15,h);x.closePath()}
- else if(style===3){x.moveTo(rear,-h*.55);x.quadraticCurveTo(len*.2,-h*1.5,len*.55,-h*.55);x.lineTo(nose,-h*.15);x.lineTo(nose,h*.15);x.lineTo(len*.55,h*.55);x.quadraticCurveTo(len*.2,h*1.5,rear,h*.55);x.closePath()}
- else if(style===4){x.moveTo(rear,-h);x.lineTo(len*.45,-h);x.lineTo(nose,-h*.35);x.lineTo(nose,h*.35);x.lineTo(len*.45,h);x.lineTo(rear,h);x.closePath()}
- else if(style===5){x.moveTo(rear,-h*.45);x.lineTo(len*.25,-h*.9);x.lineTo(len*.62,-h*1.5);x.lineTo(nose,0);x.lineTo(len*.62,h*1.5);x.lineTo(len*.25,h*.9);x.lineTo(rear,h*.45)}
- else if(style===6){x.moveTo(rear,-h);x.lineTo(len*.28,-h);x.lineTo(len*.48,-h*.55);x.lineTo(nose,-h*.9);x.lineTo(nose,h*.9);x.lineTo(len*.48,h*.55);x.lineTo(len*.28,h);x.lineTo(rear,h);x.closePath()}
- else{x.moveTo(rear,-h*.7);x.lineTo(len*.15,-h*1.25);x.lineTo(len*.55,-h*.75);x.lineTo(nose,-h*.35);x.lineTo(nose,h*.35);x.lineTo(len*.55,h*.75);x.lineTo(len*.15,h*1.25);x.lineTo(rear,h*.7);x.closePath()}
- x.fill();x.stroke();
+ g.beginPath();
+ if(style===0){g.moveTo(rear,-h);g.lineTo(len*.58,-h*.8);g.lineTo(nose,-h*.25);g.lineTo(nose,h*.25);g.lineTo(len*.58,h*.8);g.lineTo(rear,h);g.lineTo(rear-8,h*.45);g.lineTo(rear-8,-h*.45)}
+ else if(style===1){g.moveTo(rear,-h*.65);g.lineTo(len*.35,-h*1.15);g.lineTo(nose,0);g.lineTo(len*.35,h*1.15);g.lineTo(rear,h*.65);g.lineTo(rear-5,0)}
+ else if(style===2){g.moveTo(rear,-h);g.lineTo(len*.15,-h);g.lineTo(len*.45,-h*1.55);g.lineTo(nose,h*.2);g.lineTo(len*.45,h*1.55);g.lineTo(len*.15,h);g.closePath()}
+ else if(style===3){g.moveTo(rear,-h*.55);g.quadraticCurveTo(len*.2,-h*1.5,len*.55,-h*.55);g.lineTo(nose,-h*.15);g.lineTo(nose,h*.15);g.lineTo(len*.55,h*.55);g.quadraticCurveTo(len*.2,h*1.5,rear,h*.55);g.closePath()}
+ else if(style===4){g.moveTo(rear,-h);g.lineTo(len*.45,-h);g.lineTo(nose,-h*.35);g.lineTo(nose,h*.35);g.lineTo(len*.45,h);g.lineTo(rear,h);g.closePath()}
+ else if(style===5){g.moveTo(rear,-h*.45);g.lineTo(len*.25,-h*.9);g.lineTo(len*.62,-h*1.5);g.lineTo(nose,0);g.lineTo(len*.62,h*1.5);g.lineTo(len*.25,h*.9);g.lineTo(rear,h*.45)}
+ else if(style===6){g.moveTo(rear,-h);g.lineTo(len*.28,-h);g.lineTo(len*.48,-h*.55);g.lineTo(nose,-h*.9);g.lineTo(nose,h*.9);g.lineTo(len*.48,h*.55);g.lineTo(len*.28,h);g.lineTo(rear,h);g.closePath()}
+ else{g.moveTo(rear,-h*.7);g.lineTo(len*.15,-h*1.25);g.lineTo(len*.55,-h*.75);g.lineTo(nose,-h*.35);g.lineTo(nose,h*.35);g.lineTo(len*.55,h*.75);g.lineTo(len*.15,h*1.25);g.lineTo(rear,h*.7);g.closePath()}
+ g.fill();g.stroke();
  // individual spine/rail
- x.strokeStyle=mid;x.lineWidth=1.5;x.beginPath();x.moveTo(rear+4,(r()-.5)*h);x.lineTo(nose-5,(r()-.5)*h*.35);x.stroke();
+ g.strokeStyle=mid;g.lineWidth=1.5;g.beginPath();g.moveTo(rear+4,(r()-.5)*h);g.lineTo(nose-5,(r()-.5)*h*.35);g.stroke();
  // unique segmented hardware
- const segments=2+Math.floor(r()*5);x.strokeStyle=a;x.lineWidth=1;
- for(let i=0;i<segments;i++){const q=(i+1)/(segments+1),px=rear+(nose-rear)*q,py=(r()-.5)*h*.9; x.beginPath();x.moveTo(px,py-h*.5);x.lineTo(px+(r()-.5)*6,py+h*.5);x.stroke()}
+ const segments=2+Math.floor(r()*5);g.strokeStyle=a;g.lineWidth=1;
+ for(let i=0;i<segments;i++){const q=(i+1)/(segments+1),px=rear+(nose-rear)*q,py=(r()-.5)*h*.9; g.beginPath();g.moveTo(px,py-h*.5);g.lineTo(px+(r()-.5)*6,py+h*.5);g.stroke()}
  // unique mount / grip
- const grip=8+r()*13; x.fillStyle=mid;x.strokeStyle=a;x.lineWidth=1.5;x.beginPath();x.roundRect(rear-grip*.8,-h*(.65+r()*.35),grip,h*(1.3+r()),2+r()*3);x.fill();x.stroke();
+ const grip=8+r()*13; g.fillStyle=mid;g.strokeStyle=a;g.lineWidth=1.5;g.beginPath();g.roundRect(rear-grip*.8,-h*(.65+r()*.35),grip,h*(1.3+r()),2+r()*3);g.fill();g.stroke();
  // asymmetric attachment
- const attachSide=r()<.5?-1:1,axp=rear+6+r()*18,ayp=attachSide*(h+3+r()*7);x.fillStyle=dark;x.strokeStyle=light;x.beginPath();x.roundRect(axp-5,ayp-3,10+r()*8,6+r()*4,2);x.fill();x.stroke();
+ const attachSide=r()<.5?-1:1,axp=rear+6+r()*18,ayp=attachSide*(h+3+r()*7);g.fillStyle=dark;g.strokeStyle=light;g.beginPath();g.roundRect(axp-5,ayp-3,10+r()*8,6+r()*4,2);g.fill();g.stroke();
  // emitter / blade tip
- const coreX=rear+(nose-rear)*(.48+r()*.4),coreR=2+r()*4.5;x.save();x.globalCompositeOperation='lighter';x.fillStyle=light;x.globalAlpha=.65+.2*Math.sin(t*.006+id);x.beginPath();x.arc(coreX,(r()-.5)*h*.5,coreR,0,6.283);x.fill();x.restore();
+ const coreX=rear+(nose-rear)*(.48+r()*.4),coreR=2+r()*4.5;g.save();g.globalCompositeOperation='lighter';g.fillStyle=light;g.globalAlpha=.65+.2*Math.sin(t*.006+id);g.beginPath();g.arc(coreX,(r()-.5)*h*.5,coreR,0,6.283);g.fill();g.restore();
  // signature geometry: blade, prongs, coils, fins, ring, or fork chosen per ID
- const sig=id%6;x.strokeStyle=a;x.fillStyle=dark;x.lineWidth=1.8;
- if(sig===0){x.beginPath();x.moveTo(nose-2,-h*.35);x.lineTo(nose+8,-h*1.2);x.lineTo(nose+2,h*.05);x.lineTo(nose+9,h*1.1);x.closePath();x.fill();x.stroke()}
- if(sig===1){for(let j=0;j<3;j++){const yy=(j-1)*h*.55;x.beginPath();x.moveTo(nose-2,yy);x.lineTo(nose+9,yy+(j-1)*4);x.stroke()}}
- if(sig===2){x.beginPath();x.arc(coreX,0,7+r()*5,0,6.283);x.stroke();x.beginPath();x.arc(coreX,0,3,0,6.283);x.stroke()}
- if(sig===3){x.beginPath();x.moveTo(nose-2,-h);x.lineTo(nose+8,-h-5-r()*8);x.lineTo(nose+2,-h*.1);x.stroke();x.beginPath();x.moveTo(nose-2,h);x.lineTo(nose+8,h+5+r()*8);x.stroke()}
- if(sig===4){for(let j=0;j<4;j++){const q=j/3;x.beginPath();x.arc(rear+(nose-rear)*q,0,2.5+r()*2,0,6.283);x.stroke()}}
- if(sig===5){x.beginPath();x.moveTo(nose-2,0);x.lineTo(nose+10,-6-r()*10);x.moveTo(nose-2,0);x.lineTo(nose+10,6+r()*10);x.stroke()}
+ const sig=id%6;g.strokeStyle=a;g.fillStyle=dark;g.lineWidth=1.8;
+ if(sig===0){g.beginPath();g.moveTo(nose-2,-h*.35);g.lineTo(nose+8,-h*1.2);g.lineTo(nose+2,h*.05);g.lineTo(nose+9,h*1.1);g.closePath();g.fill();g.stroke()}
+ if(sig===1){for(let j=0;j<3;j++){const yy=(j-1)*h*.55;g.beginPath();g.moveTo(nose-2,yy);g.lineTo(nose+9,yy+(j-1)*4);g.stroke()}}
+ if(sig===2){g.beginPath();g.arc(coreX,0,7+r()*5,0,6.283);g.stroke();g.beginPath();g.arc(coreX,0,3,0,6.283);g.stroke()}
+ if(sig===3){g.beginPath();g.moveTo(nose-2,-h);g.lineTo(nose+8,-h-5-r()*8);g.lineTo(nose+2,-h*.1);g.stroke();g.beginPath();g.moveTo(nose-2,h);g.lineTo(nose+8,h+5+r()*8);g.stroke()}
+ if(sig===4){for(let j=0;j<4;j++){const q=j/3;g.beginPath();g.arc(rear+(nose-rear)*q,0,2.5+r()*2,0,6.283);g.stroke()}}
+ if(sig===5){g.beginPath();g.moveTo(nose-2,0);g.lineTo(nose+10,-6-r()*10);g.moveTo(nose-2,0);g.lineTo(nose+10,6+r()*10);g.stroke()}
  // tiny stamped serial number bars
- x.globalAlpha=.75;x.strokeStyle=light;x.lineWidth=1;const bars=2+(id%4);for(let i=0;i<bars;i++){x.beginPath();x.moveTo(rear+3+i*3,-h*.22);x.lineTo(rear+3+i*3,h*.22);x.stroke()}x.globalAlpha=1;
- x.restore();
+ g.globalAlpha=.75;g.strokeStyle=light;g.lineWidth=1;const bars=2+(id%4);for(let i=0;i<bars;i++){g.beginPath();g.moveTo(rear+3+i*3,-h*.22);g.lineTo(rear+3+i*3,h*.22);g.stroke()}g.globalAlpha=1;
+ g.restore();
 }
 function drawWeaponModel(model,accent,scale,rarity,wid){const w=WEAPONS.find(q=>q.id===wid)||{id:wid||0,accent,model};v38UniqueWeaponModel(w,scale,0,true)}
 function drawWeaponIcon(model,accent,scale,rarity,ax,ay,angle=0,wid){const w=WEAPONS.find(q=>q.id===wid)||{id:wid||0,accent,model};x.save();x.translate(ax,ay);v38UniqueWeaponModel(w,scale,angle,true);x.restore()}
@@ -3432,7 +3432,7 @@ window.SPUDNIK_V82={sets:()=>counts()};
 for(const w of WEAPONS){w.range=w.kind==='melee'?Math.max(w.range,90):Math.max(w.range,240)}
 let toon=false;
 try{const proto=Object.getPrototypeOf(x);const sb=Object.getOwnPropertyDescriptor(proto,'shadowBlur'),lw=Object.getOwnPropertyDescriptor(proto,'lineWidth');
-Object.defineProperty(x,'shadowBlur',{configurable:true,get(){return sb.get.call(x)},set(v){sb.set.call(x,(v>0&&(window.__sbc=(window.__sbc||0)+1)>22)?0:v*(window.__Q==null?1:window.__Q))}});
+Object.defineProperty(x,'shadowBlur',{configurable:true,get(){return sb.get.call(x)},set(v){sb.set.call(x,(v>0&&(window.__sbc=(window.__sbc||0)+1)>12)?0:v*(window.__Q==null?1:window.__Q))}});
 Object.defineProperty(x,'lineWidth',{configurable:true,get(){return lw.get.call(x)},set(v){lw.set.call(x,toon?Math.max(2.6,v*1.4):v);if(toon)x.lineJoin='round'}});}catch(e){}
 const oldDraw=draw;
 draw=function(){toon=(phase==='ACTIVE'||phase==='BOSS');try{oldDraw()}finally{toon=false}
@@ -7095,7 +7095,7 @@ G.push({id:'drone',name:'DRONE DEFENCE',icon:'🛡',col:'#4dff9c',how:['Protect 
    h.V80Wrap(s[2],cx2+8,cy2+44,66,7.5,'#b9c4e4',10,3)});
   /* ---------- status bar ---------- */
   x.fillStyle='rgba(6,8,22,.9)';x.fillRect(0,704,W,56);x.strokeStyle='#2b3566';x.lineWidth=1;x.beginPath();x.moveTo(0,704);x.lineTo(W,704);x.stroke();
-  drawText('SPUDNIK PROTOCOL  V202',36,738,9,'#8fa0c8','left');drawText('STATUS: ONLINE',250,738,9,'#7dffb0','left');
+  drawText('SPUDNIK PROTOCOL  V203',36,738,9,'#8fa0c8','left');drawText('STATUS: ONLINE',250,738,9,'#7dffb0','left');
   drawText('WEAPONS  '+(typeof WEAPONS!=='undefined'?WEAPONS.length:0),500,738,9,'#c8d4ee','left');drawText('PILOTS  '+SKINS.length,640,738,9,'#c8d4ee','left');drawText('BOSSES  100  +  2 ETERNAL',770,738,9,'#ffd35a','left');drawText('1,000 WAVES',1000,738,9,'#c8d4ee','left');
  };
 
@@ -7805,7 +7805,7 @@ drawWeaponIcon=function(model,accent,scale,rarity,ax,ay,angle,wid){
   for(let k=0;k<=n*2;k++){const a=a0+k*Math.PI/n,q=r*(k%2?(i%3===0?1.15:1.35):1.5);k?x.lineTo(cx+Math.cos(a)*q,cy+Math.sin(a)*q):x.moveTo(cx+Math.cos(a)*q,cy+Math.sin(a)*q)}x.stroke();
   for(let k=0;k<1+Math.floor(i/6);k++){const a=-a0*2+k*TAU/(1+Math.floor(i/6));x.beginPath();x.arc(cx+Math.cos(a)*r*1.15,cy+Math.sin(a)*r*1.15,Math.max(1.5,r*.11),0,TAU);x.fill()}
   x.restore()};
- const dr=draw;draw=function(){dr();if(phase==='HOME')drawText('V202',W-30,H-12,13,'#ffd34d','right','900')};
+ const dr=draw;draw=function(){dr();if(phase==='HOME')drawText('V203',W-30,H-12,13,'#ffd34d','right','900')};
 })();</script>
 <script>/* V159: ten distinct boss bodies, compact size, focused full-screen boss arena */
 (function(){const TAU=Math.PI*2,O='#05030a';
@@ -9104,7 +9104,7 @@ window.V132Home=function(h){
   h.V80Wrap(st[2],cx2+38,cy2+42,210,8,'#b9c4e4',10,2);});
  /* status bar */
  x.fillStyle='rgba(6,8,22,.9)';x.fillRect(0,704,W,56);x.strokeStyle='#2b3566';x.lineWidth=1;x.beginPath();x.moveTo(0,704);x.lineTo(W,704);x.stroke();
- drawText('SPUDNIK PROTOCOL  V202',36,738,9,'#8fa0c8','left');
+ drawText('SPUDNIK PROTOCOL  V203',36,738,9,'#8fa0c8','left');
  drawText('STATUS: ONLINE',250,738,9,'#7dffb0','left');
  drawText('WEAPONS  '+(typeof WEAPONS!=='undefined'?WEAPONS.length:0),500,738,9,'#c8d4ee','left');
  drawText('PILOTS  '+SKINS.length,640,738,9,'#c8d4ee','left');
@@ -9190,7 +9190,7 @@ window.V132Home=function(h){
  drawText(String(gold||0),RX+290,426,34,'#ffd45f','left');
  /* status bar */
  x.fillStyle='rgba(6,8,22,.9)';x.fillRect(0,704,W,56);x.strokeStyle='#2b3566';x.lineWidth=1;x.beginPath();x.moveTo(0,704);x.lineTo(W,704);x.stroke();
- drawText('SPUDNIK PROTOCOL  V202',36,738,9,'#8fa0c8','left');
+ drawText('SPUDNIK PROTOCOL  V203',36,738,9,'#8fa0c8','left');
  drawText('STATUS: ONLINE',250,738,9,'#7dffb0','left');
  drawText('WEAPONS  '+(typeof WEAPONS!=='undefined'?WEAPONS.length:0),500,738,9,'#c8d4ee','left');
  drawText('PILOTS  '+SKINS.length,640,738,9,'#c8d4ee','left');
@@ -9207,10 +9207,9 @@ const deX=drawEnemy,seedX=new WeakMap();let uidX=0;
 drawEnemy=function(e){
  if(e&&!e.dying){
   let sd=seedX.get(e);if(sd===undefined){sd=uidX++;seedX.set(e,sd);}
-  const hue=(sd*47)%360,sc=.92+((sd*13)%17)/100,flip=sd%2?-1:1;
+  const sc=.88+((sd*13)%24)/100,flip=sd%2?-1:1;
   x.save();x.translate(e.x,e.y);x.scale(flip*sc,sc);x.translate(-e.x,-e.y);
-  try{x.filter='hue-rotate('+hue+'deg) saturate(1.08)';}catch(err){}
-  deX(e);x.filter='none';x.restore();
+  deX(e);x.restore();
   return;
  }
  return deX(e);
@@ -9340,10 +9339,10 @@ function V194CustomModel(m,w,scale,angle,showGlow,g){
  g.restore();
 }
 const V194_V38OLD=v38UniqueWeaponModel;
-v38UniqueWeaponModel=function(w,scale=1,angle=0,showGlow=true){
+v38UniqueWeaponModel=function(w,scale=1,angle=0,showGlow=true,g){
  const m=String(w.model||'').toLowerCase();
- if(CUSTOM_MODELS.has(m)){V194CustomModel(m,w,scale,angle,showGlow);return}
- V194_V38OLD(w,scale,angle,showGlow);
+ if(CUSTOM_MODELS.has(m)){V194CustomModel(m,w,scale,angle,showGlow,g);return}
+ V194_V38OLD(w,scale,angle,showGlow,g);
 };
 const V194_WIOLD=drawWeaponIcon;
 drawWeaponIcon=function(model,accent,scale,rarity,ax,ay,angle,wid){
@@ -9875,4 +9874,26 @@ window.SPUDNIK_V198={version:'V198 // NULL WATERS FISHING MINIGAME'};
 <script>window.SPUDNIK_V200={version:'V200 // CODEX TEXT FIXES + ADMIN VERIFIED'};</script>
 <script>window.SPUDNIK_V201={version:'V201 // PAUSE + PERFORMANCE FIXES'};</script>
 <script>window.SPUDNIK_V202={version:'V202 // FNF-STYLE DJ STAGE BATTLE'};</script>
+<script>
+/* V203: sprite-cache weapon models - render once offscreen, blit per frame */
+const V203_MODEL_CACHE=new Map();
+const V203_BASE_MODEL=v38UniqueWeaponModel;
+v38UniqueWeaponModel=function(w,scale=1,angle=0,showGlow=true){
+ const m=String(w.model||'').toLowerCase();
+ const key=(w.id||0)+'|'+m+'|'+(w.accent||'')+'|'+(showGlow?1:0);
+ let cv=V203_MODEL_CACHE.get(key);
+ if(!cv){
+  if(V203_MODEL_CACHE.size>=64)V203_MODEL_CACHE.delete(V203_MODEL_CACHE.keys().next().value);
+  cv=document.createElement('canvas');cv.width=220;cv.height=220;
+  const g=cv.getContext('2d');g.translate(110,110);
+  V203_BASE_MODEL(w,1,0,showGlow,g);
+  V203_MODEL_CACHE.set(key,cv);
+ }
+ const k=(scale||1)*1.05;
+ x.save();x.rotate(angle||0);
+ x.drawImage(cv,-110*k,-110*k,220*k,220*k);
+ x.restore();
+};
+window.SPUDNIK_V203={version:'V203 // SPRITE-CACHED MODELS + FILTER LAG FIX',cache:V203_MODEL_CACHE};
+</script>
 </body></html>
